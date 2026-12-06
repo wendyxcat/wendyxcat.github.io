@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works &amp; Projects · Wendy | Sky Garden</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Shared Global Stylesheet -->
+  <link rel="stylesheet" href="Assets/CSS/mystyle.css">
+  <!-- Works Page Specific Styles -->
+  <link rel="stylesheet" href="Assets/CSS/works.css">
+</head>
+<body class="works-body">
+
+  <!-- Top Global Navigation Bar (Aligned with About.html) -->
+  <header class="global-nav top-nav">
+    <a href="index.html" class="logo" aria-label="Wendy Home">Wendy</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="works.html" class="active" aria-current="page">Works</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Top-Right Circular Spinning Reading Dragon Emblem -->
+    <div class="top-dragon-badge" title="Year of the Dragon · Sky Garden">
+      <img src="Assets/IMG/Logo.jpg" alt="Cute reading dragon logo" class="dragon-logo-img">
+    </div>
+  </header>
+
+  <!-- Decorative Ambient Sky Garden Petals -->
+  <div class="petal petal1" aria-hidden="true"></div>
+  <div class="petal petal2" aria-hidden="true"></div>
+  <div class="petal petal3" aria-hidden="true"></div>
+  <div class="petal petal4" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main class="works-main">
+
+    <!-- Editorial Botanical Hero Banner (Aligned with About.html) -->
+    <section class="works-banner">
+      <div class="works-container text-center">
+        <p class="eyebrow-tag">PORTFOLIO &amp; CASE STUDIES · SKY GARDEN</p>
+        <h1 class="works-hero-title">Selected Works &amp; Research</h1>
+        <p class="works-hero-subtitle">
+          Bridging <span class="inline-highlight">human-centered UX &amp; IA</span>, 
+          <span class="inline-highlight">relational databases</span>, and 
+          <span class="inline-highlight">AI evaluation workflows</span>
+        </p>
+
+        <!-- External Academic Program Links (McGill & Guelph) -->
+        <div class="program-links-bar mt-4">
+          <a href="https://www.mcgill.ca/sis/programs/mist" target="_blank" rel="noopener noreferrer" class="program-pill-link">
+            <span class="dot-indicator bg-success-subtle border border-success"></span>
+            McGill MISt Program ↗
+          </a>
+          <a href="https://www.uoguelph.ca/programs/hospitality-and-tourism-management" target="_blank" rel="noopener noreferrer" class="program-pill-link">
+            <span class="dot-indicator bg-warning-subtle border border-warning"></span>
+            University of Guelph B.Comm (HTM) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Filter Form & Quick Stats (Block & Inline Elements) -->
+    <section class="works-section pt-0">
+      <div class="works-container">
+        <div class="filter-glass-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label for="domainFilter" class="form-label editorial-label">FILTER BY DOMAIN</label>
+              <select id="domainFilter" class="form-select sky-input" aria-label="Filter projects by domain">
+                <option value="all" selected>All Domains (10 Featured Projects)</option>
+                <option value="ux-ia">UX/UI Design &amp; Information Architecture</option>
+                <option value="ai-eval">AI Literacy, RAG &amp; LLM Evaluation</option>
+                <option value="db-research">Database Systems &amp; Qualitative Research</option>
+                <option value="hospitality">Hospitality Strategy &amp; Revenue Management</option>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label for="keywordSearch" class="form-label editorial-label">SEARCH BY TOOL OR COURSE</label>
+              <input type="search" id="keywordSearch" class="form-control sky-input" placeholder="e.g., SQL, Figma, INFS 692, RAG, REVPASH...">
+            </div>
+            <div class="col-md-2 d-grid">
+              <button type="button" id="resetFiltersBtn" class="btn btn-outline-secondary sky-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Inline Summary & Jump Tags -->
+          <div class="filter-meta-row mt-3 pt-3 border-top">
+            <span class="small text-secondary">
+              Showing <strong id="visibleCount" class="text-dark">10</strong> curated works across <mark class="sky-mark">McGill University</mark> &amp; <mark class="sky-mark">University of Guelph</mark>
+            </span>
+            <div class="quick-jump-links">
+              <a href="#featured-carousel" class="jump-tag">Showcase</a>
+              <a href="#ux-ia-section" class="jump-tag">UX &amp; IA</a>
+              <a href="#ai-eval-section" class="jump-tag">AI &amp; RAG</a>
+              <a href="#db-hospitality-section" class="jump-tag">SQL &amp; Strategy</a>
+              <a href="#comparison-matrix" class="jump-tag">Matrix</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Section 2: Featured Highlights Carousel (Bootstrap 5.3 Carousel) -->
+    <section id="featured-carousel" class="works-section pt-2">
+      <div class="works-container">
+        <div class="section-header-flex mb-4">
+          <div>
+            <h2 class="editorial-heading mb-1">FEATURED SHOWCASE</h2>
+            <p class="section-subtitle mb-0">Interactive visual highlights from system architecture, UX prototyping, and full-stack development.</p>
+          </div>
+          <span class="badge rounded-pill text-bg-light border px-3 py-2">3 Spotlight Systems</span>
+        </div>
+
+        <div id="skyGardenWorksCarousel" class="carousel slide sky-carousel" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#skyGardenWorksCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: SeasonFlow"></button>
+            <button type="button" data-bs-target="#skyGardenWorksCarousel" data-bs-slide-to="1" aria-label="Slide 2: RideFlow"></button>
+            <button type="button" data-bs-target="#skyGardenWorksCarousel" data-bs-slide-to="2" aria-label="Slide 3: Travel Dining SQL"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Slide 1: Left Text + Right 16:9 Presentation Video -->
+            <div class="carousel-item active">
+              <div class="carousel-visual-stage slide-bg-sage">
+                <img src="Assets/IMG/SeasonFlow.png" class="d-block w-100 carousel-cover-img" alt="SeasonFlow AI Visual Neo-Chinese Beverage System" onerror="this.style.display='none'">
+                
+                <div class="carousel-editorial-overlay">
+                  <div class="row align-items-center g-4">
+                    <!-- Left Column: Project Summary -->
+                    <div class="col-lg-6">
+                      <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle mb-2">UX / AI VISUAL SYSTEM · SUS 85.0</span>
+                      <h3 class="carousel-project-title">SeasonFlow — 24 Solar Terms AI Beverage System</h3>
+                      <p class="carousel-project-desc mb-3">
+                        Bridging Eastern Food-as-Medicine wisdom with AI computer vision, SeasonFlow replaces complex menus with 3-second ingredient transparency, 24 Solar Terms dietary logic, and a climate-adaptive UI synced across phone, watch, and kiosk.
+                      </p>
+                      <a href="#ux-ia-section" class="btn btn-sm sky-primary-btn">Inspect Case Study ↓</a>
+                    </div>
+
+                    <!-- Right Column: Standard 16:9 Video Player -->
+                    <div class="col-lg-6">
+                      <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm border" style="background-color: #F6F4EE;">
+                        <video controls preload="metadata" poster="Assets/IMG/SeasonFlow.png">
+                          <source src="Assets/IMG/SeasonFlow.mp4" type="video/mp4">
+                          Unable to play my project presentation video in this browser.
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="carousel-visual-stage slide-bg-amber">
+                <img src="Assets/IMG/RideFlow.png" class="d-block w-100 carousel-cover-img" alt="RideFlow Montreal Transit Support Prototype" onerror="this.style.display='none'">
+                <div class="carousel-editorial-overlay">
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-2">MCGILL INFS 627 · 100% TASK COMPLETION</span>
+                  <h3 class="carousel-project-title">RideFlow — Montreal Transit Support Layer for Newcomers</h3>
+                  <p class="carousel-project-desc">
+                    Designed for newcomers navigating Montreal’s STM network, RideFlow reduces transit anxiety through AR sign scanning, bite-sized OPUS fare tutorials, EN/FR/ES/CN language persistence, and calm route-reassurance prompts.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="https://figmashort.link/RkGzRp" target="_blank" rel="noopener noreferrer" class="btn btn-sm sky-primary-btn">
+                      Interactive Figma Prototype ↗
+                    </a>
+                    <a href="#ux-ia-section" class="btn btn-sm btn-outline-dark rounded-2 px-3">
+                      View UX Metrics ↓
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <div class="carousel-visual-stage slide-bg-rose">
+                <img src="Assets/IMG/DatabaseERD.png" class="d-block w-100 carousel-cover-img" alt="Travel Dining Review Normalized Relational Database" onerror="this.style.display='none'">
+                <div class="carousel-editorial-overlay">
+                  <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle mb-2">MCGILL INFS 657 · 1NF–3NF &amp; PHP/SQL</span>
+                  <h3 class="carousel-project-title">Travel Dining Review — Full-Stack Relational Database</h3>
+                  <p class="carousel-project-desc">
+                    Normalized 7-table relational schema (1NF–3NF) paired with a responsive HTML/CSS/PHP/MySQL web application supporting full CRUD operations.
+                  </p>
+                  <a href="#db-hospitality-section" class="btn btn-sm sky-primary-btn">Explore Schema ↓</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#skyGardenWorksCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#skyGardenWorksCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Domain 1 — UX/UI Design & Information Architecture (Bootstrap Image Cards + Lists + Accordions) -->
+    <section id="ux-ia-section" class="works-section">
+      <div class="works-container">
+        <div class="mb-4">
+          <h2 class="editorial-heading mb-1">01 · UX/UI DESIGN &amp; INFORMATION ARCHITECTURE</h2>
+          <p class="section-subtitle mb-0">Structuring navigation hierarchies, design systems, and accessible user journeys.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1: SeasonFlow -->
+          <div class="col-lg-6 work-item-col" data-domain="ux-ia" data-keywords="seasonflow ux ui figma ai vision sus 85 solar terms">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/SeasonFlow.png" class="card-img-top work-card-img" alt="SeasonFlow Interactive Interface Preview" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-success-subtle text-success-emphasis">UX &amp; AI Product</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Independent Product System</span>
+                  <code class="sky-inline-code">SUS Score: 85.0</code>
+                </div>
+                <h3 class="card-title work-card-title">SeasonFlow</h3>
+                <p class="card-text work-card-desc">
+                  An AI vision-powered Neo-Chinese beverage system that decodes drink nutrition in 3 seconds, pairing <strong>24 Solar Terms dietary logic</strong> with climate-adaptive warm/cool UI themes and multi-device sync.
+                </p>
+
+                <!-- Key Deliverables List -->
+                <ul class="work-deliverable-list">
+                  <li><strong>Climate-Adaptive UI:</strong> Dynamic Dusk Purple (-30°C) &amp; Sky Celadon (35°C+) themes</li>
+                  <li><strong>Multi-Terminal Sync:</strong> Real-time handoff across mobile, watch &amp; store kiosk</li>
+                  <li><strong>Validation:</strong> 3-round usability testing (96% task success · 85.0 SUS score)</li>
+                </ul>
+
+                <!-- Bootstrap Accordion for Deep-Dive -->
+                <div class="accordion sky-accordion mt-auto pt-2" id="accSeasonFlow">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeasonFlow" aria-expanded="false" aria-controls="collapseSeasonFlow">
+                        View Methodology &amp; Design Decisions
+                      </button>
+                    </h4>
+                    <div id="collapseSeasonFlow" class="accordion-collapse collapse" data-bs-parent="#accSeasonFlow">
+                      <div class="accordion-body">
+                        Translated traditional seasonal wellness concepts into a low-friction 3-step digital flow: <em>Scan → Solar Term Match → Custom Sweetness/Temp</em>, reducing decision fatigue for first-time buyers.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: RideFlow -->
+          <div class="col-lg-6 work-item-col" data-domain="ux-ia" data-keywords="rideflow mcgill infs 627 montreal stm transit figma ucd">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/RideFlow.png" class="card-img-top work-card-img" alt="RideFlow Montreal Transit App Prototype" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-warning-subtle text-warning-emphasis">McGill INFS 627</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">User-Centered Design</span>
+                  <code class="sky-inline-code">100% Task Success</code>
+                </div>
+                <h3 class="card-title work-card-title">RideFlow: Transit Support for Newcomers</h3>
+                <p class="card-text work-card-desc">
+                  A companion transit layer designed for newcomers navigating Montreal’s STM bus and metro network, addressing signage anxiety and transfer confusion.
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>User Research:</strong> Contextual interviews with international students</li>
+                  <li><strong>Prototyping:</strong> High-fidelity interactive Figma flows &amp; micro-alerts</li>
+                  <li><strong>Usability Testing:</strong> 100% task completion across 5 core scenarios</li>
+                </ul>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accRideFlow">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRideFlow" aria-expanded="false" aria-controls="collapseRideFlow">
+                        View Research Insights &amp; Impact
+                      </button>
+                    </h4>
+                    <div id="collapseRideFlow" class="accordion-collapse collapse" data-bs-parent="#accRideFlow">
+                      <div class="accordion-body">
+                        Identified that existing map apps lack exit-specific landmark cues in winter weather. Added station-exit previews and real-time transfer countdown cards.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+        </div>
+    </section>
+
+        <!-- Botanical Parallax Break Strip (Aligned with About.html) -->
+    <div class="botanical-break" aria-hidden="true"></div>
+
+    <!-- Section 4: Domain 2 — AI Literacy, RAG & LLM Agent Evaluation -->
+    <section id="ai-eval-section" class="works-section">
+      <div class="works-container">
+        <div class="mb-4">
+          <h2 class="editorial-heading mb-1">02 · AI LITERACY, RAG &amp; LLM EVALUATION</h2>
+          <p class="section-subtitle mb-0">Benchmarking autonomous web agents, retrieval chunking boundaries, and structured prompt matrices.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 5: AI Agent Cart Evaluation -->
+          <div class="col-lg-4 work-item-col" data-domain="ai-eval" data-keywords="ai agent decathlon shopping cart gpt qwen evaluation infs 692 infs 630">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/AIAgent.png" class="card-img-top work-card-img" alt="AI Agent Shopping Cart Evaluation Matrix" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-primary-subtle text-primary-emphasis">McGill INFS 692</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Agentic Workflow Benchmark</span>
+                  <code class="sky-inline-code">GPT vs. Qwen</code>
+                </div>
+                <h3 class="card-title work-card-title">AI Agents on Decathlon Shopping Carts</h3>
+                <p class="card-text work-card-desc">
+                  Evaluated autonomous browser agents on multi-constraint e-commerce cart tasks, tracking SKU accuracy, budget adherence, and human-in-the-loop triggers.
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>Models Tested:</strong> GPT-6 Luna vs. Qwen 3.8 27B</li>
+                  <li><strong>Failure Taxonomy:</strong> Variant filter drift &amp; budget overflow</li>
+                  <li><strong>Safety Guardrail:</strong> Mandatory checkout confirmation checkpoints</li>
+                </ul>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accAgentEval">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgentEval" aria-expanded="false" aria-controls="collapseAgentEval">
+                        Evaluation Protocol
+                      </button>
+                    </h4>
+                    <div id="collapseAgentEval" class="accordion-collapse collapse" data-bs-parent="#accAgentEval">
+                      <div class="accordion-body">
+                        Scored step-level DOM actions across size selection, price caps, and cart reconciliation to pinpoint where autonomous execution requires human intervention.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 6: RAG Chunking & Evidence Verification -->
+          <div class="col-lg-4 work-item-col" data-domain="ai-eval" data-keywords="rag chunking nist evidence verification 192 token 96 token infs 692">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/RAG_Chunking.png" class="card-img-top work-card-img" alt="RAG Chunking Strategy and Evidence Verification" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-success-subtle text-success-emphasis">McGill INFS 692</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Retrieval-Augmented Generation</span>
+                  <code class="sky-inline-code">192 vs. 96 Tokens</code>
+                </div>
+                <h3 class="card-title work-card-title">RAG Chunking &amp; Evidence Verification</h3>
+                <p class="card-text work-card-desc">
+                  Compared 192-token versus 96-token chunking windows on technical NIST cybersecurity documents to measure citation completeness and hallucination resistance.
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>Corpus:</strong> NIST AI Risk Management Framework</li>
+                  <li><strong>Metric:</strong> Context recall vs. boundary fragmentation</li>
+                  <li><strong>Defense Layer:</strong> Strict source-grounded refusal prompts</li>
+                </ul>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accRagChunk">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRagChunk" aria-expanded="false" aria-controls="collapseRagChunk">
+                        Key Retrieval Finding
+                      </button>
+                    </h4>
+                    <div id="collapseRagChunk" class="accordion-collapse collapse" data-bs-parent="#accRagChunk">
+                      <div class="accordion-body">
+                        192-token overlapping chunks preserved conditional policy clauses better than 96-token splits, reducing partial-context misinterpretations.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 7: Prompt Engineering Matrix -->
+          <div class="col-lg-4 work-item-col" data-domain="ai-eval" data-keywords="prompt engineering duck ai model comparison rubric infs 692">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/PromptMatrix.png" class="card-img-top work-card-img" alt="Multi-Model Prompt Engineering Comparison" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-warning-subtle text-warning-emphasis">McGill INFS 692</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Prompt Optimization</span>
+                  <code class="sky-inline-code">Duck.ai Audit</code>
+                </div>
+                <h3 class="card-title work-card-title">LLM Prompt Engineering &amp; Model Audit</h3>
+                <p class="card-text work-card-desc">
+                  Iterative prompt refactoring comparing zero-shot baseline queries against role-constrained, rubric-guided prompts across multiple open and proprietary LLMs.
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>Variables:</strong> Constraint framing, output schema &amp; edge cases</li>
+                  <li><strong>Scoring Rubric:</strong> Actionability, accuracy &amp; tone consistency</li>
+                  <li><strong>Outcome:</strong> Eliminated vague boilerplate recommendations</li>
+                </ul>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accPromptAudit">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePromptAudit" aria-expanded="false" aria-controls="collapsePromptAudit">
+                        Prompt Refactoring Pattern
+                      </button>
+                    </h4>
+                    <div id="collapsePromptAudit" class="accordion-collapse collapse" data-bs-parent="#accPromptAudit">
+                      <div class="accordion-body">
+                        Adding explicit audience constraints, negative exclusions, and structured table schemas improved reproducibility across model families.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Domain 3 & 4 — Database Systems, Research & Hospitality Strategy -->
+    <section id="db-hospitality-section" class="works-section pt-2">
+      <div class="works-container">
+        <div class="mb-4">
+          <h2 class="editorial-heading mb-1">03 · RELATIONAL DATABASES, RESEARCH &amp; HOSPITALITY STRATEGY</h2>
+          <p class="section-subtitle mb-0">Full-stack data modeling, organizational AI triage, and commercial revenue optimization.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 8: Travel Dining Review Database System -->
+          <div class="col-lg-4 work-item-col" data-domain="db-research" data-keywords="database sql erd 1nf 3nf php mysql crud travel dining infs 657">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <img src="Assets/IMG/ERD.png" class="card-img-top work-card-img" alt="7-Table Normalized Relational ERD Diagram" onerror="this.src='Assets/IMG/Flowers.png'">
+                <span class="card-corner-badge bg-danger-subtle text-danger-emphasis">McGill INFS 657</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Database &amp; Web App</span>
+                  <code class="sky-inline-code">7 Tables · 3NF</code>
+                </div>
+                <h3 class="card-title work-card-title">Travel Dining Review Database System</h3>
+                <p class="card-text work-card-desc">
+                  Architected a 7-table normalized relational database (1NF–3NF) and responsive PHP/MySQL interface supporting full Create, Read, Update, and Delete workflows.
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>Schema Design:</strong> Referential integrity, composite keys &amp; indexes</li>
+                  <li><strong>Full-Stack CRUD:</strong> Prepared SQL statements &amp; filterable views</li>
+                  <li><strong>Domain Model:</strong> Travelers, venues, cuisines, ratings &amp; tags</li>
+                </ul>
+
+                <!-- 7-Table 3NF Relational Schema Mini-Grid -->
+                <div class="p-3 my-3 rounded-3 border" style="background: rgba(246, 244, 238, 0.78); font-size: 0.78rem;">
+                  <div class="fw-semibold text-uppercase mb-2" style="letter-spacing: 1px; color: #4A6B5D; font-size: 0.7rem;">
+                    Normalized 7-Table Schema (3NF)
+                  </div>
+                  <div class="d-flex flex-wrap gap-1 mb-2">
+                    <span class="badge bg-white text-dark border">Users</span>
+                    <span class="badge bg-white text-dark border">Restaurants</span>
+                    <span class="badge bg-white text-dark border">Reviews</span>
+                    <span class="badge bg-white text-dark border">Cuisines</span>
+                    <span class="badge bg-white text-dark border">Dietary_Tags</span>
+                    <span class="badge bg-white text-dark border">Restaurant_Tags</span>
+                    <span class="badge bg-white text-dark border">Photos</span>
+                  </div>
+                  <div class="row g-2 text-center pt-1">
+                    <div class="col-4">
+                      <div class="bg-white rounded-2 py-2 border">
+                        <div class="fw-bold text-dark">1NF–3NF</div>
+                        <div class="text-muted" style="font-size: 0.68rem;">Zero Redundancy</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="bg-white rounded-2 py-2 border">
+                        <div class="fw-bold text-dark">PDO / SQL</div>
+                        <div class="text-muted" style="font-size: 0.68rem;">Prepared Queries</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="bg-white rounded-2 py-2 border">
+                        <div class="fw-bold text-dark">4 Ops</div>
+                        <div class="text-muted" style="font-size: 0.68rem;">Full CRUD Flow</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accDatabase">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDatabase" aria-expanded="false" aria-controls="collapseDatabase">
+                        Normalization &amp; Query Highlights
+                      </button>
+                    </h4>
+                    <div id="collapseDatabase" class="accordion-collapse collapse" data-bs-parent="#accDatabase">
+                      <div class="accordion-body">
+                        Decomposed many-to-many dietary tags and multi-criteria ratings into associative junction tables to prevent update anomalies.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 9: Library AI Triage & Notion Study -->
+          <div class="col-lg-4 work-item-col" data-domain="db-research" data-keywords="library ai triage bilingual sop notion paradox of choice qualitative infs 620 infs 611">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <div class="row g-0 h-100">
+                  <!-- Left Image: Library AI Triage -->
+                  <div class="col-6 border-end border-light">
+                    <img src="Assets/IMG/LibraryTriage.png" class="w-100 h-100 work-card-img" style="object-fit: cover;" alt="Library AI Triage Workflow" onerror="this.src='Assets/IMG/Flowers.png'">
+                  </div>
+                  <!-- Right Image: Notion Qualitative Study -->
+                  <div class="col-6">
+                    <img src="Assets/IMG/NotionStudy.jpg" class="w-100 h-100 work-card-img" style="object-fit: cover;" alt="Team Notion Paradox of Choice Study" onerror="this.src='Assets/IMG/Flowers.png'">
+                  </div>
+                </div>
+                <span class="card-corner-badge bg-info-subtle text-info-emphasis">McGill INFS 620 / 611</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Service Ops &amp; Qualitative Study</span>
+                  <code class="sky-inline-code">-40% Inquiries</code>
+                </div>
+                <h3 class="card-title work-card-title">Hybrid Library AI Triage &amp; Team Notion Study</h3>
+                <p class="card-text work-card-desc">
+                  Designed an 8-month AI virtual reference triage rollout with bilingual SOPs (INFS 620, <em>left</em>) alongside a two-cycle qualitative coding study on Notion decision fatigue (INFS 611, <em>right</em>).
+                </p>
+
+
+                <ul class="work-deliverable-list">
+                  <li><strong>AI Triage Plan:</strong> Projected 40% reduction in repetitive desk tickets</li>
+                  <li><strong>Governance:</strong> Escalation matrix &amp; bilingual patron privacy SOPs</li>
+                  <li><strong>Qualitative Research:</strong> Semi-structured interviews &amp; thematic coding</li>
+                </ul>
+
+                <!-- Dual-Project Research Highlights Grid -->
+                <div class="row g-2 my-3" style="font-size: 0.78rem;">
+                  <div class="col-6">
+                    <div class="p-3 h-100 rounded-3 border" style="background: rgba(220, 229, 224, 0.45);">
+                      <div class="fw-bold text-uppercase mb-1" style="color: #4A6B5D; font-size: 0.68rem; letter-spacing: 0.8px;">
+                        INFS 620 · AI Triage
+                      </div>
+                      <div class="fs-5 fw-bold text-dark mb-1">-40%</div>
+                      <p class="text-muted mb-0" style="font-size: 0.74rem; line-height: 1.45;">
+                        Routine desk ticket load via 8-month bilingual EN/FR SOP rollout.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 h-100 rounded-3 border" style="background: rgba(246, 244, 238, 0.85);">
+                      <div class="fw-bold text-uppercase mb-1" style="color: #8C6D46; font-size: 0.68rem; letter-spacing: 0.8px;">
+                        INFS 611 · Notion Study
+                      </div>
+                      <div class="fs-5 fw-bold text-dark mb-1">2-Cycle</div>
+                      <p class="text-muted mb-0" style="font-size: 0.74rem; line-height: 1.45;">
+                        Qualitative coding on team template overload &amp; decision fatigue.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accLibraryStudy">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLibraryStudy" aria-expanded="false" aria-controls="collapseLibraryStudy">
+                        Organizational Implementation
+                      </button>
+                    </h4>
+                    <div id="collapseLibraryStudy" class="accordion-collapse collapse" data-bs-parent="#accLibraryStudy">
+                      <div class="accordion-body">
+                        Balanced automated FAQ routing for circulation hours with warm librarian handoffs for complex archival and citation consultations.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 10: Hospitality Strategy & Revenue Management -->
+          <div class="col-lg-4 work-item-col" data-domain="hospitality" data-keywords="guelph hospitality revpash winter wonderland ming tien service profit chain htm 3090 htm 4080 htm 4250">
+            <article class="card sky-work-card h-100">
+              <div class="card-img-wrapper">
+                <div class="row g-0 h-100">
+                  <!-- Left Image: Winter Wonderland Restaurant Ops (HTM 3090) -->
+                  <div class="col-6 border-end border-light">
+                    <img src="Assets/IMG/HospitalityOps.png" class="w-100 h-100 work-card-img" style="object-fit: cover;" alt="Winter Wonderland Themed Restaurant Operations" onerror="this.src='Assets/IMG/Flowers.png'">
+                  </div>
+                  <!-- Right Image: Ming Tien Service Profit Chain (HTM 4080) -->
+                  <div class="col-6">
+                    <img src="Assets/IMG/ServiceProfitChain.png" class="w-100 h-100 work-card-img" style="object-fit: cover;" alt="Ming Tien Coffee Language Service Profit Chain" onerror="this.src='Assets/IMG/Flowers.png'">
+                  </div>
+                </div>
+                <span class="card-corner-badge bg-warning-subtle text-warning-emphasis">University of Guelph HTM 3090 / 4080</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="work-course-tag">Hospitality &amp; Revenue Consulting</span>
+                  <code class="sky-inline-code">REVPASH $5.68</code>
+                </div>
+                <h3 class="card-title work-card-title">Themed Restaurant Ops &amp; Service Profit Chain</h3>
+                <p class="card-text work-card-desc">
+                  Directed 4-course menu execution, P&amp;L costing ($5.68 REVPASH), and ingredient life-cycle tracking for PJ’s Winter Wonderland (HTM 3090, <em>left</em>), alongside Modified Service Profit Chain &amp; ESG metrics (HTM 4080, <em>right</em>).
+                </p>
+
+                <ul class="work-deliverable-list">
+                  <li><strong>Operations &amp; Costing:</strong> Recipe yield, food waste &amp; seat-hour revenue</li>
+                  <li><strong>Service Profit Chain:</strong> Employee enablement &amp; triple-bottom-line KPIs</li>
+                  <li><strong>Revenue Strategy:</strong> Menu engineering &amp; boutique hotel positioning</li>
+                </ul>
+
+                <!-- Winter Wonderland 4-Course Menu Gallery (2x2 Grid) -->
+                <div class="row g-2 my-3">
+                  <div class="col-6">
+                    <figure class="m-0 position-relative rounded-2 overflow-hidden border">
+                      <img src="Assets/IMG/HTM3090_Pasta.jpg" class="w-100" style="height: 110px; object-fit: cover;" alt="Creamy Alfredo Fettuccine">
+                      <figcaption class="small text-center bg-white bg-opacity-75 py-1 text-muted" style="font-size: 0.72rem;">Creamy Fettuccine</figcaption>
+                    </figure>
+                  </div>
+                  <div class="col-6">
+                    <figure class="m-0 position-relative rounded-2 overflow-hidden border">
+                      <img src="Assets/IMG/HTM3090_Chicken.jpg" class="w-100" style="height: 110px; object-fit: cover;" alt="Lemon Rosemary Grilled Chicken">
+                      <figcaption class="small text-center bg-white bg-opacity-75 py-1 text-muted" style="font-size: 0.72rem;">Rosemary Chicken</figcaption>
+                    </figure>
+                  </div>
+                  <div class="col-6">
+                    <figure class="m-0 position-relative rounded-2 overflow-hidden border">
+                      <img src="Assets/IMG/HTM3090_Drink.jpg" class="w-100" style="height: 110px; object-fit: cover;" alt="Winter Cranberry Mocktail">
+                      <figcaption class="small text-center bg-white bg-opacity-75 py-1 text-muted" style="font-size: 0.72rem;">Cranberry Mocktail</figcaption>
+                    </figure>
+                  </div>
+                  <div class="col-6">
+                    <figure class="m-0 position-relative rounded-2 overflow-hidden border">
+                      <img src="Assets/IMG/HTM3090_Dessert.jpg" class="w-100" style="height: 110px; object-fit: cover;" alt="Warm Apple Crisp with Vanilla Ice Cream">
+                      <figcaption class="small text-center bg-white bg-opacity-75 py-1 text-muted" style="font-size: 0.72rem;">Apple Crisp à la Mode</figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="accordion sky-accordion mt-auto pt-2" id="accHospitality">
+                  <div class="accordion-item">
+                    <h4 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHospitality" aria-expanded="false" aria-controls="collapseHospitality">
+                        Ingredient Life Cycle &amp; UX Blueprinting
+                      </button>
+                    </h4>
+                    <div id="collapseHospitality" class="accordion-collapse collapse" data-bs-parent="#accHospitality">
+                      <div class="accordion-body">
+                        <p class="mb-2">
+                          Tracked <strong>Evergreen Rosemary Chicken</strong> ($4.25 unit cost / $9.49 menu price) from GFS Milton cold-chain logistics (37.74 km) to zero-waste composting at PJ’s Restaurant—a service-blueprinting discipline that directly informs my end-to-end UX workflows.
+                        </p>
+                        <!-- 3-Page Life Cycle Analysis Gallery (Full-Width Stacked) -->
+                        <div class="d-flex flex-column gap-3 mt-3">
+                          <figure class="m-0 rounded-2 overflow-hidden border bg-white shadow-sm">
+                            <img src="Assets/IMG/LCA_Page1.jpg" class="w-100 h-auto d-block" alt="Chicken Life Cycle Page 1: Production and Processing">
+                            <figcaption class="text-center text-muted py-2 bg-light border-top small">01 · Origin, Production &amp; Cost ($4.25 Unit / $9.49 Menu)</figcaption>
+                          </figure>
+
+                          <figure class="m-0 rounded-2 overflow-hidden border bg-white shadow-sm">
+                            <img src="Assets/IMG/LCA_Page2.jpg" class="w-100 h-auto d-block" alt="Chicken Life Cycle Page 2: GFS Logistics and Storage">
+                            <figcaption class="text-center text-muted py-2 bg-light border-top small">02 · GFS Cold-Chain Logistics (37.74 km) &amp; Storage</figcaption>
+                          </figure>
+
+                          <figure class="m-0 rounded-2 overflow-hidden border bg-white shadow-sm">
+                            <img src="Assets/IMG/LCA_Page3.jpg" class="w-100 h-auto d-block" alt="Chicken Life Cycle Page 3: Cooking and Zero-Waste">
+                            <figcaption class="text-center text-muted py-2 bg-light border-top small">03 · Cooking Prep &amp; Zero-Waste Composting</figcaption>
+                          </figure>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Section 6: Project Deliverables & Methodologies Matrix (Bootstrap 5.3 Table) -->
+    <section id="comparison-matrix" class="works-section pt-2 pb-5">
+      <div class="works-container">
+        <div class="editorial-panel">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+            <div>
+              <h2 class="editorial-heading mb-1">CAPABILITY &amp; DELIVERABLE MATRIX</h2>
+              <p class="section-subtitle mb-0">Cross-referencing academic courses, core methods, and verified project outcomes.</p>
+            </div>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis border px-3 py-2">2024 &amp; 2026 Portfolio</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle sky-matrix-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Project / Case Study</th>
+                  <th scope="col">Institution &amp; Course</th>
+                  <th scope="col">Primary Methods &amp; Stack</th>
+                  <th scope="col">Key Outcome / Metric</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SeasonFlow</strong></td>
+                  <td>Independent System</td>
+                  <td>AI Vision, 24 Solar Terms Logic, Dual-State UI</td>
+                  <td><span class="badge bg-success-subtle text-success-emphasis">SUS Score 85.0</span></td>
+                </tr>
+                <tr>
+                  <td><strong>RideFlow Transit Layer</strong></td>
+                  <td>McGill · INFS 627 User-Centered Design</td>
+                  <td>User Interviews, Figma Prototyping, Usability Test</td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis">100% Task Success</span></td>
+                </tr>
+                <tr>
+                  <td><strong>McGill SIS &amp; UCLA IA</strong></td>
+                  <td>McGill · INFS 625 Information Architecture / INFS 634 Web System Design &amp; Management</td>
+                  <td>Content Audit (25 Blocks), Sitemap, Tree Testing</td>
+                  <td><span class="badge bg-info-subtle text-info-emphasis">88.4% Findability</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Decathlon AI Agent Eval</strong></td>
+                  <td>McGill · INFS 692 Topic in AI Literacy</td>
+                  <td>GPT-6 Luna vs. Qwen 3.8 27B, DOM Error Audit</td>
+                  <td><span class="badge bg-primary-subtle text-primary-emphasis">Human-in-Loop Guardrails</span></td>
+                </tr>
+                <tr>
+                  <td><strong>RAG Chunking &amp; NIST</strong></td>
+                  <td>McGill · INFS 692 Topic in AI Literacy</td>
+                  <td>192 vs. 96 Token Windows, Citation Verification</td>
+                  <td><span class="badge bg-success-subtle text-success-emphasis">Policy Recall Benchmark</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Travel Dining Database</strong></td>
+                  <td>McGill · INFS 657 Database Design &amp; Development</td>
+                  <td>7-Table ERD (1NF–3NF), HTML5, CSS3, PHP, MySQL</td>
+                  <td><span class="badge bg-danger-subtle text-danger-emphasis">Full CRUD Web App</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Winter Wonderland &amp; MSPC</strong></td>
+                  <td>University of Guelph · HTM 3090 Restaurant Operations Management / HTM 4080 Experiential Learning and Leadership in the Service Industry</td>
+                  <td>P&amp;L Costing, REVPASH, Service Profit Chain, ESG</td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis">$5.68 REVPASH</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Editorial Footer (Aligned with About.html) -->
+  <footer class="minimal-footer">
+    <div class="footer-top-row">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="works.html" class="active">WORKS</a></li>
+          <li><a href="archive.html">ARCHIVE</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <!-- Social Links: Instagram, Email, LinkedIn -->
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/wendyord366/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="mailto:wendi.xie@mail.mcgill.ca" aria-label="Send Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/wendi-xie-490b68256/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Wendi Xie. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Lightweight Interactive Filter Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const domainSelect = document.getElementById('domainFilter');
+      const keywordInput = document.getElementById('keywordSearch');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const cards = document.querySelectorAll('.work-item-col');
+      const countDisplay = document.getElementById('visibleCount');
+
+      function filterProjects() {
+        const selectedDomain = domainSelect.value;
+        const query = keywordInput.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+          const domain = card.getAttribute('data-domain');
+          const keywords = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+          const matchDomain = selectedDomain === 'all' || domain === selectedDomain;
+          const matchKeyword = query === '' || keywords.includes(query);
+
+          if (matchDomain && matchKeyword) {
+            card.style.display = '';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (countDisplay) {
+          countDisplay.textContent = visible;
+        }
+      }
+
+      domainSelect.addEventListener('change', filterProjects);
+      keywordInput.addEventListener('input', filterProjects);
+      resetBtn.addEventListener('click', function () {
+        domainSelect.value = 'all';
+        keywordInput.value = '';
+        filterProjects();
+      });
+    });
+  </script>
+</body>
+</html>

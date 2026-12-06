@@ -1,0 +1,311 @@
+/* =========================================
+   1. Google Fonts & Global Variables
+   ========================================= */
+@import url('https://googleapis.com');
+
+:root {
+    --bg-color: #F6F4EE;
+    --bg-gradient: linear-gradient(135deg, #F6F4EE 0%, #DCE5E0 100%);
+    --text-main: #2A3330;
+    --text-muted: #5C6B65;
+    --accent-pink: #E5C1C1;
+    --accent-amber: #D8B48A;
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.88);
+    --nav-bg: rgba(246, 244, 238, 0.88);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   2. Top Navigation Bar, Logo & Rotating Dragon Badge
+   ========================================= */
+.global-nav {
+    position: fixed; top: 0; left: 0; width: 100%; height: 65px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; padding: 15px 0;
+}
+
+.logo {
+    position: absolute; left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-style: italic; font-weight: 500;
+    color: var(--text-main); text-decoration: none; letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.logo:hover { color: var(--accent-amber); transform: scale(1.05) rotate(-2deg); }
+
+.global-nav ul { display: flex; list-style: none; gap: 42px; }
+
+.global-nav a:not(.logo) {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 1rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding-bottom: 4px; transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.global-nav a:not(.logo):hover,
+.global-nav a.active { color: var(--text-main); border-bottom: 2px solid var(--text-main); }
+
+.top-dragon-badge {
+    position: absolute; right: 40px; width: 52px; height: 52px;
+    border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--glass-border); background: #ffffff;
+    box-shadow: 0 4px 12px rgba(42, 51, 48, 0.12);
+    display: flex; justify-content: center; align-items: center;
+    animation: spin360 14s linear infinite;
+}
+
+.top-dragon-badge:hover { animation-play-state: paused; }
+.dragon-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* =========================================
+   3. Home Page: Sky Garden Animations & Hero
+   ========================================= */
+.home-body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+
+.cloud {
+    position: fixed; background: #ffffff; border-radius: 50%;
+    opacity: 0.45; filter: blur(25px); z-index: -1; pointer-events: none;
+    animation: floatCloud 28s infinite linear;
+}
+.cloud1 { width: 320px; height: 110px; top: 18%; left: -320px; }
+.cloud2 { width: 450px; height: 160px; top: 62%; left: -450px; animation-duration: 38s; animation-delay: 4s; }
+.cloud3 { width: 260px; height: 90px; top: 40%; left: -260px; animation-duration: 24s; animation-delay: 10s; }
+@keyframes floatCloud { to { transform: translateX(125vw); } }
+
+.petal {
+    position: fixed; background: var(--accent-pink); border-radius: 15px 0 15px 0;
+    opacity: 0.65; z-index: -1; pointer-events: none;
+    animation: fall 10s infinite linear;
+}
+.petal1 { width: 14px; height: 14px; left: 15%; top: -20px; animation-delay: 0s; }
+.petal2 { width: 11px; height: 11px; left: 38%; top: -20px; animation-delay: 2.5s; }
+.petal3 { width: 16px; height: 16px; left: 65%; top: -20px; animation-delay: 5s; }
+.petal4 { width: 12px; height: 12px; left: 85%; top: -20px; animation-delay: 1.5s; background: var(--accent-amber); }
+
+@keyframes fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(50vh) translateX(25px) rotate(180deg); }
+    100% { transform: translateY(105vh) translateX(-15px) rotate(360deg); }
+}
+
+.hero-container {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    z-index: 10; padding: 85px 20px 40px; position: relative;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif; font-size: 4.1rem;
+    font-style: italic; font-weight: 500; margin-bottom: 10px;
+    text-shadow: 2px 2px 12px rgba(255, 255, 255, 0.75);
+}
+
+.hero-subtitle {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.35rem; color: var(--text-muted); margin-bottom: 12px; letter-spacing: 2px;
+}
+
+.hero-role {
+    display: inline-block; font-size: 0.92rem; font-weight: 600;
+    letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-main);
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 7px 20px; border-radius: 30px; margin-bottom: 95px;
+}
+
+/* =========================================
+   4. Center Cloud Avatar & Radial Bubbles
+   ========================================= */
+.character-wrapper { position: relative; display: inline-block; cursor: pointer; outline: none; }
+
+.character-avatar {
+    width: 145px; height: 145px;
+    background: radial-gradient(circle at 30% 30%, #3d4a46, var(--text-main));
+    border: 3px solid var(--glass-border); border-radius: 50%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: var(--bg-color); font-size: 3.2rem;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 12px 28px rgba(42, 51, 48, 0.15);
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.avatar-hint { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; opacity: 0.85; }
+
+.character-wrapper:hover .character-avatar,
+.character-wrapper:focus-within .character-avatar { box-shadow: 0 16px 35px rgba(216, 180, 138, 0.35); }
+
+@keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+
+.bubbles-container { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; }
+
+.bubble {
+    position: absolute; width: 130px; height: 130px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 50%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-decoration: none;
+    color: var(--text-main); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    opacity: 0; transform: scale(0.5);
+    transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: auto; padding: 12px;
+}
+
+.bubble:nth-child(1) { top: -155px; left: -175px; }
+.bubble:nth-child(2) { top: -155px; right: -175px; }
+.bubble:nth-child(3) { bottom: -155px; left: -175px; }
+.bubble:nth-child(4) { bottom: -155px; right: -175px; }
+
+.character-wrapper:hover .bubble,
+.character-wrapper:focus-within .bubble { opacity: 1; transform: scale(1); }
+
+.bubble:hover { background: rgba(255, 255, 255, 0.94); border-color: var(--accent-amber); transform: scale(1.08); }
+.bubble h2 { font-family: 'Playfair Display', serif; font-size: 1.12rem; margin-bottom: 4px; }
+.bubble p { font-size: 0.82rem; color: var(--text-muted); text-align: center; line-height: 1.25; }
+
+.scroll-indicator {
+    margin-top: 90px; font-size: 0.85rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text-muted);
+    animation: bounceHint 2.4s infinite ease-in-out;
+}
+@keyframes bounceHint {
+    0%, 100% { transform: translateY(0); opacity: 0.55; }
+    50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* =========================================
+   5. Second Screen: Sky Garden & Resume Highlights
+   ========================================= */
+.home-highlights { max-width: 920px; margin: 0 auto 100px; padding: 20px 25px; width: 100%; z-index: 10; }
+.garden-stage { text-align: center; margin-bottom: 50px; }
+.character-breath { animation: gentleFloat 4s ease-in-out infinite; }
+
+.garden-caption {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.25rem; color: var(--text-muted); margin-top: 12px;
+}
+
+.highlights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+.highlight-card {
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px); padding: 28px 24px; border-radius: 12px;
+    text-decoration: none; color: var(--text-main);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.highlight-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(42, 51, 48, 0.08); border-color: var(--accent-amber); }
+.highlight-card h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 10px; }
+.highlight-card p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
+.card-link-text { font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* =========================================
+   6. Inner Pages Shared Components
+   ========================================= */
+.page-container { flex: 1; max-width: 920px; margin: 100px auto 60px; padding: 25px; width: 100%; }
+.page-title {
+    font-family: 'Playfair Display', serif; font-size: 2.6rem; font-style: italic;
+    margin-bottom: 30px; border-bottom: 2px solid var(--accent-pink); padding-bottom: 12px;
+}
+
+.about-list { margin-left: 20px; line-height: 1.9; color: var(--text-muted); font-size: 1.1rem; }
+
+.skill-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--glass-bg); }
+.skill-table th, .skill-table td { border: 1px solid rgba(92, 107, 101, 0.35); padding: 14px; text-align: left; }
+.skill-table th { background-color: rgba(220, 229, 224, 0.65); font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.work-card {
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 24px; border-radius: 12px; transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.work-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05); }
+
+details {
+    margin-top: 15px; background: rgba(255, 255, 255, 0.55);
+    padding: 12px; border-radius: 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.8);
+}
+summary { font-weight: 600; color: var(--text-main); }
+details p { margin-top: 10px; font-size: 0.98rem; line-height: 1.6; color: var(--text-muted); }
+
+.progress-item { margin-bottom: 20px; }
+.progress-item label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 1.05rem; }
+progress { width: 100%; height: 12px; border-radius: 10px; border: none; background: rgba(255, 255, 255, 0.7); }
+progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.7); border-radius: 10px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--accent-pink), var(--accent-amber)); border-radius: 10px; }
+
+.contact-form {
+    display: flex; flex-direction: column; gap: 18px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 32px; border-radius: 12px;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 6px; font-weight: 600; font-size: 1.05rem; }
+.form-group input, .form-group textarea {
+    padding: 12px; border: 1px solid rgba(92, 107, 101, 0.4);
+    border-radius: 6px; font-family: inherit; font-size: 1rem; background: rgba(255, 255, 255, 0.85);
+}
+.submit-btn {
+    padding: 13px; background: var(--text-main); color: var(--bg-color);
+    border: none; border-radius: 6px; cursor: pointer;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 1px;
+    transition: background 0.3s ease;
+}
+.submit-btn:hover { background: var(--accent-amber); color: var(--text-main); }
+
+/* =========================================
+   7. Minimalist Editorial Footer
+   ========================================= */
+.minimal-footer {
+    width: 100%; max-width: 1100px; margin: auto auto 0;
+    padding: 45px 40px 55px; border-top: 1px solid rgba(92, 107, 101, 0.18); z-index: 10;
+}
+.footer-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 45px; }
+.footer-links { display: flex; list-style: none; gap: 36px; }
+.footer-links a {
+    text-decoration: none; color: var(--text-main); font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 2px; transition: color 0.3s ease;
+}
+.footer-links a:hover { color: var(--accent-amber); }
+.footer-socials { display: flex; gap: 20px; align-items: center; }
+.footer-socials a { color: var(--text-main); transition: color 0.3s ease, transform 0.3s ease; }
+.footer-socials a:hover { color: var(--accent-amber); transform: translateY(-2px); }
+.footer-copyright { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* =========================================
+   8. Responsive Design (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    .logo { left: 15px; font-size: 1.45rem; }
+    .top-dragon-badge { right: 15px; width: 42px; height: 42px; }
+    .work-grid, .highlights-grid { grid-template-columns: 1fr; }
+    .global-nav ul { gap: 16px; }
+    .global-nav a:not(.logo) { font-size: 0.78rem; letter-spacing: 1px; }
+    .hero-title { font-size: 2.7rem; }
+    .hero-subtitle { font-size: 1.1rem; }
+    .hero-role { font-size: 0.75rem; letter-spacing: 1.2px; padding: 6px 14px; }
+    .bubble { width: 108px; height: 108px; }
+    .bubble:nth-child(1) { top: -125px; left: -125px; }
+    .bubble:nth-child(2) { top: -125px; right: -125px; }
+    .bubble:nth-child(3) { bottom: -125px; left: -125px; }
+    .bubble:nth-child(4) { bottom: -125px; right: -125px; }
+    .minimal-footer { padding: 35px 20px 45px; }
+    .footer-top-row { flex-direction: column; gap: 25px; align-items: flex-start; }
+    .footer-links { flex-wrap: wrap; gap: 18px; }
+}
