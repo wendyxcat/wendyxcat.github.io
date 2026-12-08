@@ -634,3 +634,23 @@ body.archive-body .global-nav {
   object-fit: cover;
   object-position: center top;
 }
+
+/* =========================================================
+   Refinements v4: Uncropped Dual Beverage Photos & Tight Card Bottom
+   ========================================================= */
+
+/* 1. Let the Mixology card hug its content tightly without stretching downward */
+#design-lab .col-md-4:nth-child(4) .archive-card {
+  height: auto !important;
+  align-self: start;
+}
+
+/* 2. Match the exact natural aspect ratio of the two beverage photos so zero edges are cropped */
+#design-lab .archive-card-body .row .mini-thumb {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
