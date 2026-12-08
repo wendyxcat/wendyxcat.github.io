@@ -549,7 +549,6 @@
     <!-- Category Filter & Blurred Image Backdrop Script -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Category Filter Interaction
       const filterButtons = document.querySelectorAll('.filter-btn');
       const sections = document.querySelectorAll('.archive-section');
 
@@ -567,14 +566,6 @@
             }
           });
         });
-      });
-
-      // 2. Soft Blurred Ambient Backdrop for Uncropped Card Images
-      document.querySelectorAll('.archive-img-wrap').forEach(wrap => {
-        const img = wrap.querySelector('.archive-img');
-        if (img && img.getAttribute('src')) {
-          wrap.style.backgroundImage = `url('${img.getAttribute('src')}')`;
-        }
       });
     });
   </script>
