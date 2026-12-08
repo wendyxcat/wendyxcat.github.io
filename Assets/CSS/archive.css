@@ -292,6 +292,18 @@ body.archive-body .global-nav {
   object-position: center center;
 }
 
+/* Full-bleed 3:4 portrait framing for the last two travel collages (Xi'an & Huashan) */
+#life-photography .col-lg-6 .archive-img-wrap {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  background: transparent;
+}
+
+#life-photography .col-lg-6 .archive-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
 .archive-card:hover .archive-img {
   transform: scale(1.02);
 }
@@ -401,9 +413,9 @@ body.archive-body .global-nav {
 /* --- Bottom Single Mini-Gallery (MSPC Collage & HTM 2030 Menu) --- */
 .mini-gallery {
   width: 100%;
-  height: 255px;
+  height: 260px;
   margin-top: auto;
-  padding: 8px;
+  padding: 6px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(92, 107, 101, 0.16);
@@ -418,8 +430,8 @@ body.archive-body .global-nav {
 }
 
 .mini-thumb {
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
   object-fit: contain;
   object-position: center center;
   display: block;
@@ -447,11 +459,13 @@ body.archive-body .global-nav {
 }
 
 #design-lab .archive-card-body .row .mini-thumb {
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
   object-position: center center;
 }
 
-/* Life Photography Dual Photos (4:3 Top-Aligned Full-Bleed) */
+/* Life Photography Dual Photos (4:3 Top-Aligned Full-Bleed, overrides any inline height) */
 #life-photography .archive-card-body .row {
   margin-top: 16px !important;
   padding-top: 0 !important;
@@ -467,8 +481,10 @@ body.archive-body .global-nav {
 }
 
 #life-photography .archive-card-body .row .mini-thumb {
-  object-fit: cover;
-  object-position: center 12%;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15%;
 }
 
 .archive-card:hover .mini-thumb {
