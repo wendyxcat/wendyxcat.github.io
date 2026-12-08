@@ -849,46 +849,58 @@ body.archive-body .global-nav {
 }
 
 /* =========================================================
-   Match Every Bottom Sub-Image to Image 3's Compact Proportions
+   Refinements v12: Full-Bleed Right Dual Photos (Zero Gaps) &
+   100% Uncropped Left Tall Images (Readable Text)
    ========================================================= */
 
-/* 1. Reset any leftover fixed heights on side-by-side dual-photo containers */
+/* 1. Right-side dual photos (Beverages, Graduation, Kitchen): Zero white gaps, hug photo completely */
+.archive-card-body .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+  margin-top: auto !important;
+  padding-top: 16px !important;
+}
+
 .archive-card-body .row .col-6 {
-  height: auto !important;
-  max-height: none !important;
+  height: 175px !important;
+  max-height: 175px !important;
   padding: 0 !important;
   background: transparent !important;
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
+  display: block !important;
 }
 
-/* 2. Make all side-by-side dual photos (Beverages, Graduation, PJ's Kitchen) exact same compact 4:5 portrait/compact box */
 .archive-card-body .row .col-6 .mini-thumb,
 #design-lab .archive-card-body .row .mini-thumb,
 #life-photography .archive-card-body .row .mini-thumb {
   width: 100% !important;
-  height: 195px !important;
-  aspect-ratio: auto !important;
+  height: 100% !important;
   object-fit: cover !important;
-  object-position: center 20% !important;
+  object-position: center 22% !important;
   display: block !important;
+  border-radius: 0 !important;
 }
 
-/* 3. Constrain single-image .mini-gallery (MSPC & HTM 2030 Menu) to the exact same 195px height & half-card width so they never blow up huge */
+/* 2. Left-side tall single images (HTM 2030 Menu & MSPC Collage): 100% complete & readable with gentle side padding */
 .mini-gallery,
 #design-lab .col-lg-6:first-child .mini-gallery,
 #design-lab .col-md-4:nth-child(3) .mini-gallery {
-  width: 65% !important;
-  max-width: 260px !important;
-  height: 195px !important;
-  margin-top: 16px !important;
-  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 255px !important;
+  max-height: 255px !important;
+  margin-top: auto !important;
+  padding: 8px !important;
   border-radius: 10px !important;
   overflow: hidden !important;
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
   background: #FAF8F5 !important;
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 .mini-thumb,
@@ -896,7 +908,7 @@ body.archive-body .global-nav {
 #design-lab .col-md-4:nth-child(3) .mini-thumb {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   display: block !important;
 }
