@@ -634,3 +634,30 @@ body.archive-body .global-nav {
   padding: 8px !important;
   background: #FAF8F5 !important;
 }
+
+/* =========================================================
+   Refinement: Center Visual Art Images & Tighten Section Gap
+   ========================================================= */
+
+/* 1. Center the 4-stage & Frida drawings vertically & horizontally inside their frames */
+#visual-art .archive-img-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FAF8F5 !important;
+}
+
+#visual-art .archive-img {
+  object-position: center center !important;
+  margin: auto !important;
+}
+
+/* 2. Reduce excess bottom gap between Section 01 and Section 02 */
+#visual-art.archive-section {
+  padding-top: 56px !important;
+  padding-bottom: 36px !important;
+}
+
+#design-lab.archive-section {
+  padding-top: 24px !important;
+}
