@@ -848,19 +848,19 @@ body.archive-body .global-nav {
   object-position: center top !important;
 }
 
-/* Enlarge ALL bottom mini-images to a generous, uniform 290px height */
+/* Zero empty gaps inside bottom sub-images: let images fill width naturally */
 .mini-gallery,
 #design-lab .col-lg-6:first-child .mini-gallery,
 #design-lab .col-md-4:nth-child(3) .mini-gallery,
 .archive-card-body .row .col-6 {
-  height: 290px !important;
-  max-height: 290px !important;
-  padding: 4px !important;
-  background: #FAF8F5 !important;
-  border-radius: 8px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid rgba(92, 107, 101, 0.16) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  display: block !important;
 }
 
 .mini-thumb,
@@ -869,8 +869,21 @@ body.archive-body .global-nav {
 .archive-card-body .row .mini-thumb,
 #life-photography .archive-card-body .row .mini-thumb {
   width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 0 !important;
+}
+
+/* Keep the two side-by-side beverage/graduation sub-photos equal height with zero side gaps */
+.archive-card-body .row .col-6 .mini-thumb {
+  aspect-ratio: 4 / 3 !important;
   height: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
+  object-fit: cover !important;
+}
+
+#life-photography .archive-card-body .row .col-6 .mini-thumb {
+  aspect-ratio: 3 / 4 !important;
+  object-position: center top !important;
 }
