@@ -419,3 +419,121 @@ body.archive-body .global-nav {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-7px); }
 }
+
+/* =========================================================
+   Refinements: Tighter Art Frames, Uncropped Mini-Thumbs,
+   Bottom Tag Bars & Animated Closing Card
+   ========================================================= */
+
+/* 1. Fix excess white space below wide 4-stage art images */
+#visual-art .archive-img-wrap {
+  aspect-ratio: 21 / 9;
+  padding: 6px;
+}
+
+/* 2. Keep MSPC cover fully visible without tall side gaps */
+#design-lab .col-lg-6:first-child .archive-img-wrap {
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+}
+
+/* 3. Moderate-sized, 100% uncropped secondary thumbnails */
+.mini-gallery {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  margin-top: 14px;
+  padding: 8px;
+  height: 165px;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.78);
+}
+
+.mini-thumb {
+  width: 100%;
+  height: 100% !important;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+/* 4. Bottom icon + metadata bar to fill empty space on text-only cards */
+.card-footer-tags {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(92, 107, 101, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #4A6B5D;
+}
+
+/* 5. Animated Closing Sky Garden Card (Fills the empty slot beside the last photo) */
+.sky-journal-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(220, 229, 224, 0.65));
+  border: 1px dashed rgba(74, 107, 93, 0.35);
+}
+
+.journal-anim-stage {
+  position: relative;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.55);
+  border-bottom: 1px solid rgba(92, 107, 101, 0.12);
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(216, 180, 138, 0.65);
+  animation: pulseAura 3.2s infinite ease-in-out;
+}
+
+.floating-camera {
+  position: relative;
+  z-index: 2;
+  animation: floatIcon 3.6s infinite ease-in-out;
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(0.92); opacity: 0.45; }
+  50% { transform: scale(1.14); opacity: 0.95; }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.journal-cta-link {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 50rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--accent-amber);
+  transition: all 0.25s ease;
+}
+
+.journal-cta-link:hover {
+  background: var(--text-main);
+  color: var(--bg-color);
+  transform: translateY(-2px);
+}
