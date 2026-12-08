@@ -819,3 +819,31 @@ body.archive-body .global-nav {
   max-width: 360px !important;
   font-size: 1.05rem !important;
 }
+
+/* =========================================================
+   Refinements v10: Full-Bleed Edge-to-Edge Photos Everywhere
+   ========================================================= */
+
+/* Eliminate all padding and side/top gaps across every single card image */
+.archive-img-wrap,
+#visual-art .archive-img-wrap,
+#design-lab .archive-img-wrap,
+#life-photography .archive-img-wrap,
+#life-photography .col-sm-6 .archive-img-wrap,
+#life-photography .col-lg-6 .archive-img-wrap {
+  padding: 0 !important;
+}
+
+.archive-img,
+#visual-art .archive-img,
+#design-lab .archive-img,
+#design-lab .col-lg-6:first-child .archive-img,
+#life-photography .archive-img,
+#life-photography .col-sm-6 .archive-img,
+#life-photography .col-lg-6 .archive-img {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
