@@ -826,7 +826,7 @@ body.archive-body .global-nav {
 .archive-card-body .row .col-6 {
   height: auto !important;
   max-height: none !important;
-  aspect-ratio: 4 / 3 !important;
+  aspect-ratio: 1 / 1 !important;
   padding: 0 !important;
   background: transparent !important;
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
@@ -840,9 +840,9 @@ body.archive-body .global-nav {
 #life-photography .archive-card-body .row .mini-thumb {
   width: 100% !important;
   height: 100% !important;
-  aspect-ratio: 4 / 3 !important;
+  aspect-ratio: 1 / 1 !important;
   object-fit: cover !important;
-  object-position: center !important;
+  object-position: center 25% !important;
   padding: 0 !important;
   border-radius: 0 !important;
   display: block !important;
