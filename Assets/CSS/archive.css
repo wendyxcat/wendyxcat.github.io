@@ -135,18 +135,16 @@ body.archive-body .global-nav {
   box-shadow: 0 8px 20px rgba(42, 51, 48, 0.14);
 }
 
-/* --- Section Vertical Rhythm & Headers --- */
+/* --- Section Vertical Rhythm & Headers (Uniform Top Spacing Across All Sections) --- */
 .archive-section {
-  padding: 68px 0;
+  padding-top: 56px !important;
+  padding-bottom: 48px !important;
 }
 
-#visual-art.archive-section {
-  padding-top: 56px;
-  padding-bottom: 36px;
-}
-
-#design-lab.archive-section {
-  padding-top: 24px;
+#visual-art.archive-section,
+#design-lab.archive-section,
+#life-photography.archive-section {
+  padding-top: 56px !important;
 }
 
 .section-header-row {
