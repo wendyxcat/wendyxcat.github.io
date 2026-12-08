@@ -847,3 +847,30 @@ body.archive-body .global-nav {
   object-fit: cover !important;
   object-position: center top !important;
 }
+
+/* Enlarge ALL bottom mini-images to a generous, uniform 290px height */
+.mini-gallery,
+#design-lab .col-lg-6:first-child .mini-gallery,
+#design-lab .col-md-4:nth-child(3) .mini-gallery,
+.archive-card-body .row .col-6 {
+  height: 290px !important;
+  max-height: 290px !important;
+  padding: 4px !important;
+  background: #FAF8F5 !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mini-thumb,
+#design-lab .col-lg-6:first-child .mini-thumb,
+#design-lab .col-md-4:nth-child(3) .mini-thumb,
+.archive-card-body .row .mini-thumb,
+#life-photography .archive-card-body .row .mini-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
