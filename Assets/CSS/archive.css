@@ -388,3 +388,34 @@ body.archive-body .global-nav {
   }
 }
 
+/* --- Floating Watercolor Mascot Spot (No Card Box) --- */
+.archive-mascot-spot {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-mascot-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 18px;
+  mix-blend-mode: multiply;
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.mascot-caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
