@@ -1,7 +1,7 @@
 /* =========================================================
    Assets/CSS/archive.css
    Visual Studies, Design Lab & Life Photography Gallery
-   Clean 2-Column Grid, Generous Spacing & Uncropped Images
+   Clean 2-Column Grid, Uniform Framing & Balanced Proportions
    ========================================================= */
 
 /* --- Page Base (Aligned with about.css) --- */
@@ -137,7 +137,16 @@ body.archive-body .global-nav {
 
 /* --- Section Vertical Rhythm & Headers --- */
 .archive-section {
-  padding: 72px 0;
+  padding: 68px 0;
+}
+
+#visual-art.archive-section {
+  padding-top: 56px;
+  padding-bottom: 36px;
+}
+
+#design-lab.archive-section {
+  padding-top: 24px;
 }
 
 .section-header-row {
@@ -145,7 +154,7 @@ body.archive-body .global-nav {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(92, 107, 101, 0.2);
 }
@@ -178,7 +187,7 @@ body.archive-body .global-nav {
   line-height: 1.6;
 }
 
-/* --- Balanced 2-Column CSS Grid (Generous Gap Between Cards) --- */
+/* --- Balanced 2-Column CSS Grid --- */
 .archive-section .row {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr);
@@ -227,58 +236,45 @@ body.archive-body .global-nav {
   border-color: var(--accent-amber);
 }
 
-/* --- Image Framing & Aspect Ratios --- */
+/* --- Top Image Framing & Aspect Ratios --- */
 .archive-img-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: rgba(246, 244, 238, 0.85);
+  background: #FAF8F5;
   border-bottom: 1px solid rgba(92, 107, 101, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
 }
 
 .archive-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center center;
   display: block;
   transition: transform 0.4s ease;
 }
 
-/* Wide 21:9 framing for 4-stage visual art (no bottom blank space) */
+/* Wide 21:9 centered frame for 4-stage visual art */
 #visual-art .archive-img-wrap {
   aspect-ratio: 21 / 9;
   padding: 6px;
 }
 
-#visual-art .archive-img {
-  object-fit: contain;
+/* Full-bleed 16:10 uniform height for Instagram Journal 01-04 */
+#life-photography .col-sm-6 .archive-img-wrap {
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  background: transparent;
 }
 
-/* Uncropped 4:3 framing for MSPC report cover */
-#design-lab .col-lg-6:first-child .archive-img-wrap {
-  aspect-ratio: 4 / 3;
-  padding: 8px;
-}
-
-#design-lab .col-lg-6:first-child .archive-img {
-  object-fit: contain;
-}
-
-/* 100% Uncropped full display for Instagram grids & travel collages */
-#life-photography .row:not(:first-child) .archive-img-wrap {
-  aspect-ratio: auto;
-  height: auto;
-  padding: 8px;
-  background: rgba(246, 244, 238, 0.8);
-}
-
-#life-photography .row:not(:first-child) .archive-img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 8px;
+#life-photography .col-sm-6 .archive-img {
+  object-fit: cover;
+  object-position: center center;
 }
 
 .archive-card:hover .archive-img {
@@ -387,54 +383,77 @@ body.archive-body .global-nav {
   font-size: 1.05rem;
 }
 
-/* --- Equal-Height Secondary Thumbnails (185px Centered & Uncropped) --- */
+/* --- Bottom Single Mini-Gallery (MSPC Collage & HTM 2030 Menu) --- */
 .mini-gallery {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(92, 107, 101, 0.18);
+  width: 100%;
+  height: 255px;
   margin-top: auto;
   padding: 8px;
-  height: 185px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  background: #FAF8F5;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(246, 244, 238, 0.78);
+}
+
+#design-lab .col-md-4:nth-child(3) .mini-gallery {
+  margin-top: 20px;
 }
 
 .mini-thumb {
   width: 100%;
-  height: auto !important;
-  max-height: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: center center;
   display: block;
-  border-radius: 6px;
   transition: transform 0.35s ease;
 }
 
+/* --- Bottom Dual Sub-Photo Grid --- */
 .archive-card-body .row {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+  align-items: start;
   margin: auto 0 0 0 !important;
-  padding-top: 14px;
+  padding-top: 20px;
 }
 
-.archive-card-body .row .col-6 {
-  height: 185px;
-  border-radius: 8px;
+/* Design Lab Dual Photos (1:1 Square Full-Bleed) */
+#design-lab .archive-card-body .row .col-6 {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(92, 107, 101, 0.16);
-  background: rgba(246, 244, 238, 0.78);
-  padding: 6px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+}
+
+#design-lab .archive-card-body .row .mini-thumb {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Life Photography Dual Photos (4:3 Top-Aligned Full-Bleed) */
+#life-photography .archive-card-body .row {
+  margin-top: 16px !important;
+  padding-top: 0 !important;
+}
+
+#life-photography .archive-card-body .row .col-6 {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0 !important;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
 }
 
 #life-photography .archive-card-body .row .mini-thumb {
-  height: 100% !important;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 12%;
 }
 
 .archive-card:hover .mini-thumb {
@@ -467,9 +486,10 @@ body.archive-body .global-nav {
 }
 
 .archive-mascot-img {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
+  width: 400px;
+  height: 310px;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: 18px;
   mix-blend-mode: multiply;
   animation: gentleFloat 4.5s ease-in-out infinite;
@@ -478,10 +498,10 @@ body.archive-body .global-nav {
 .mascot-caption {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   margin-top: 12px;
-  max-width: 300px;
+  max-width: 360px;
 }
 
 @keyframes gentleFloat {
@@ -529,368 +549,4 @@ body.archive-body .global-nav {
   .archive-section {
     padding: 48px 0;
   }
-}
-
-/* =========================================================
-   Refinements v5: Zero Awkward Padding Inside Image Frames
-   ========================================================= */
-
-/* 1. Visual Art Row: Tight 21:9 banner frame for wide 4-stage drawings */
-#visual-art .archive-img-wrap {
-  aspect-ratio: 21 / 9 !important;
-  height: auto !important;
-  padding: 0 !important;
-  background: #FAF8F5;
-}
-
-#visual-art .archive-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* 2. Design & Research Lab: Clean 4:3 full-bleed photos (zero side gaps) */
-#design-lab .archive-img-wrap {
-  aspect-ratio: 4 / 3 !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-
-#design-lab .archive-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Keep MSPC report cover text 100% readable without cropping */
-#design-lab .col-lg-6:first-child .archive-img {
-  object-fit: contain;
-  padding: 8px;
-  background: #FAF8F5;
-}
-
-/* 3. Life & Photography: Lock ALL standalone photos (Graduation & Scenic) to uniform 4:3 */
-#life-photography .archive-img-wrap {
-  aspect-ratio: 4 / 3 !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-
-#life-photography .archive-img {
-  width: 100%;
-  height: 100% !important;
-  object-fit: cover;
-  object-position: center 25%;
-}
-
-/* 4. ONLY apply auto-height to the 4 Instagram grids & 2 Travel Collages (never standalone scenic shots) */
-#life-photography .col-sm-6 .archive-img-wrap,
-#life-photography .col-lg-6 .archive-img-wrap {
-  aspect-ratio: auto !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-
-#life-photography .col-sm-6 .archive-img,
-#life-photography .col-lg-6 .archive-img {
-  width: 100%;
-  height: auto !important;
-  object-fit: cover;
-  display: block;
-}
-
-/* =========================================================
-   Final Override: Uniform 4:3 Full-Bleed Photos Across Cards
-   ========================================================= */
-
-/* Force all photo containers to exact same 4:3 dimensions with zero side gaps */
-#design-lab .archive-img-wrap,
-#life-photography .archive-img-wrap {
-  aspect-ratio: 4 / 3 !important;
-  height: auto !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-#design-lab .archive-img,
-#life-photography .archive-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 22% !important;
-  border-radius: 0 !important;
-}
-
-/* Keep MSPC report cover & Visual Art 4-stage drawings uncropped */
-#visual-art .archive-img-wrap {
-  aspect-ratio: 21 / 9 !important;
-  padding: 0 !important;
-}
-
-#visual-art .archive-img,
-#design-lab .col-lg-6:first-child .archive-img {
-  object-fit: contain !important;
-  padding: 8px !important;
-  background: #FAF8F5 !important;
-}
-
-/* =========================================================
-   Refinement: Center Visual Art Images & Tighten Section Gap
-   ========================================================= */
-
-/* 1. Center the 4-stage & Frida drawings vertically & horizontally inside their frames */
-#visual-art .archive-img-wrap {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: #FAF8F5 !important;
-}
-
-#visual-art .archive-img {
-  object-position: center center !important;
-  margin: auto !important;
-}
-
-/* 2. Reduce excess bottom gap between Section 01 and Section 02 */
-#visual-art.archive-section {
-  padding-top: 56px !important;
-  padding-bottom: 36px !important;
-}
-
-#design-lab.archive-section {
-  padding-top: 24px !important;
-}
-
-/* =========================================================
-   Refinements v6: Align MSPC Card & Equalize IG Grid Cards
-   ========================================================= */
-
-/* 1. Enlarge MSPC interior collage and tighten gap above it */
-#design-lab .col-lg-6:first-child .mini-gallery {
-  height: 235px !important;
-  margin-top: 18px !important;
-  padding: 6px !important;
-}
-
-#design-lab .col-lg-6:first-child .mini-thumb {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-/* 2. Lock all 4 Instagram Journal cards (Journal 01-04) to uniform 1:1 square frames */
-#life-photography .col-sm-6 .archive-img-wrap {
-  aspect-ratio: 1 / 1 !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-
-#life-photography .col-sm-6 .archive-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-/* 3. Keep the 2 Travel Collages (Xi'an & Huashan) in uniform 3:4 portrait frames */
-#life-photography .col-lg-6 .archive-img-wrap {
-  aspect-ratio: 3 / 4 !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-
-#life-photography .col-lg-6 .archive-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-}
-
-/* =========================================================
-   Refinements v7: Uncropped MSPC Collage, Balanced Menu Card,
-   and Compact 16:10 Instagram Frames
-   ========================================================= */
-
-/* 1. First mini-gallery (MSPC interior collage): Show 100% of the image uncropped */
-#design-lab .col-lg-6:first-child .mini-gallery {
-  height: auto !important;
-  max-height: 280px !important;
-  padding: 6px !important;
-  background: #FAF8F5 !important;
-}
-
-#design-lab .col-lg-6:first-child .mini-thumb {
-  width: 100% !important;
-  height: auto !important;
-  max-height: 268px !important;
-  object-fit: contain !important;
-}
-
-/* 2. Second mini-gallery (HTM 2030 vertical menu card): Add subtle editorial framing so sides look intentional */
-#design-lab .col-md-4:nth-child(3) .mini-gallery {
-  height: 195px !important;
-  background: linear-gradient(135deg, rgba(246, 244, 238, 0.9), rgba(220, 229, 224, 0.45)) !important;
-  padding: 10px !important;
-}
-
-#design-lab .col-md-4:nth-child(3) .mini-thumb {
-  width: auto !important;
-  max-width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  box-shadow: 0 4px 12px rgba(42, 51, 48, 0.12);
-  border-radius: 4px;
-}
-
-/* 3. Instagram Journal 01-04: Change from tall 1:1 to compact 16:10 & show full width without cropping edges */
-#life-photography .col-sm-6 .archive-img-wrap {
-  aspect-ratio: 16 / 10 !important;
-  height: auto !important;
-  padding: 6px !important;
-  background: #FAF8F5 !important;
-}
-
-#life-photography .col-sm-6 .archive-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
-
-/* =========================================================
-   Refinements v8: Readable Menu Typography & Equal Watercolor Size
-   ========================================================= */
-
-/* 1. Enlarge HTM 2030 vertical menu card so every dish name is crisp and readable */
-#design-lab .col-md-4:nth-child(3) .mini-gallery {
-  height: 310px !important;
-  max-height: 310px !important;
-  padding: 12px !important;
-}
-
-#design-lab .col-md-4:nth-child(3) .mini-thumb {
-  width: auto !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-}
-
-/* 2. Standardize all 3 floating watercolor illustrations to the exact same visual box */
-.archive-mascot-img {
-  width: 300px !important;
-  height: 230px !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  border-radius: 18px;
-}
-
-/* =========================================================
-   Refinements v9: Equal 310px Bottom Galleries & Larger Watercolor Spots
-   ========================================================= */
-
-/* 1. Sync right-side dual-photo box height (310px) with left-side menu box */
-#design-lab .col-md-4:nth-child(3) .mini-gallery,
-#design-lab .archive-card-body .row .col-6 {
-  height: 310px !important;
-  max-height: 310px !important;
-  padding: 10px !important;
-}
-
-#design-lab .col-md-4:nth-child(3) .mini-thumb,
-#design-lab .archive-card-body .row .mini-thumb {
-  width: 100% !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-}
-
-/* 2. Enlarge all 3 floating watercolor illustrations so they look balanced and prominent */
-.archive-mascot-img {
-  width: 400px !important;
-  height: 310px !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  border-radius: 18px;
-}
-
-.mascot-caption {
-  max-width: 360px !important;
-  font-size: 1.05rem !important;
-}
-
-/* =========================================================
-   Refinements v10: Full-Bleed Edge-to-Edge Photos Everywhere
-   ========================================================= */
-/* 1. Design Lab (Mixology & Wine dual photos): Use 1:1 square so their height matches the left menu box naturally without a huge empty gap above them */
-#design-lab .archive-card-body .row {
-  margin-top: auto !important;
-  padding-top: 22px !important;
-}
-
-#design-lab .archive-card-body .row .col-6 {
-  aspect-ratio: 1 / 1 !important;
-  height: auto !important;
-  padding: 0 !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-}
-
-#design-lab .archive-card-body .row .col-6 .mini-thumb {
-  width: 100% !important;
-  height: 100% !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-/* 2. Life Photography (Graduation & PJ's Kitchen dual photos): Keep 4:3 with top-aligned framing so graduation heads are never cropped */
-#life-photography .archive-card-body .row {
-  margin-top: 16px !important;
-  padding-top: 0 !important;
-}
-
-#life-photography .archive-card-body .row .col-6 {
-  aspect-ratio: 4 / 3 !important;
-  height: auto !important;
-  padding: 0 !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-}
-
-#life-photography .archive-card-body .row .col-6 .mini-thumb {
-  width: 100% !important;
-  height: 100% !important;
-  aspect-ratio: 4 / 3 !important;
-  object-fit: cover !important;
-  object-position: center 12% !important;
-}
-
-/* 1. Give the left menu box comfortable breathing room below text & match height */
-#design-lab .col-md-4:nth-child(3) .mini-gallery {
-  margin-top: 20px !important;
-  height: 255px !important;
-  max-height: 255px !important;
-}
-
-/* 2. Keep right dual beverage photos aligned at the bottom with natural spacing */
-#design-lab .archive-card-body .row {
-  margin-top: auto !important;
-  padding-top: 20px !important;
-}
-
-#life-photography .col-sm-6 .archive-img-wrap {
-  aspect-ratio: 16 / 10 !important;
-  height: auto !important;
-  padding: 0 !important;
-  background: transparent !important;
-}
-
-#life-photography .col-sm-6 .archive-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  display: block !important;
 }
