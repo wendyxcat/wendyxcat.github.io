@@ -848,10 +848,11 @@ body.archive-body .global-nav {
   object-position: center top !important;
 }
 
-/* Zero empty gaps inside bottom sub-images: let images fill width naturally */
-.mini-gallery,
-#design-lab .col-lg-6:first-child .mini-gallery,
-#design-lab .col-md-4:nth-child(3) .mini-gallery,
+/* =========================================================
+   Match Every Bottom Sub-Image to Image 3's Compact Proportions
+   ========================================================= */
+
+/* 1. Reset any leftover fixed heights on side-by-side dual-photo containers */
 .archive-card-body .row .col-6 {
   height: auto !important;
   max-height: none !important;
@@ -860,30 +861,42 @@ body.archive-body .global-nav {
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
+}
+
+/* 2. Make all side-by-side dual photos (Beverages, Graduation, PJ's Kitchen) exact same compact 4:5 portrait/compact box */
+.archive-card-body .row .col-6 .mini-thumb,
+#design-lab .archive-card-body .row .mini-thumb,
+#life-photography .archive-card-body .row .mini-thumb {
+  width: 100% !important;
+  height: 195px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  display: block !important;
+}
+
+/* 3. Constrain single-image .mini-gallery (MSPC & HTM 2030 Menu) to the exact same 195px height & half-card width so they never blow up huge */
+.mini-gallery,
+#design-lab .col-lg-6:first-child .mini-gallery,
+#design-lab .col-md-4:nth-child(3) .mini-gallery {
+  width: 65% !important;
+  max-width: 260px !important;
+  height: 195px !important;
+  margin-top: 16px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(92, 107, 101, 0.16) !important;
+  background: #FAF8F5 !important;
   display: block !important;
 }
 
 .mini-thumb,
 #design-lab .col-lg-6:first-child .mini-thumb,
-#design-lab .col-md-4:nth-child(3) .mini-thumb,
-.archive-card-body .row .mini-thumb,
-#life-photography .archive-card-body .row .mini-thumb {
+#design-lab .col-md-4:nth-child(3) .mini-thumb {
   width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  display: block !important;
-  border-radius: 0 !important;
-}
-
-/* Keep the two side-by-side beverage/graduation sub-photos equal height with zero side gaps */
-.archive-card-body .row .col-6 .mini-thumb {
-  aspect-ratio: 4 / 3 !important;
   height: 100% !important;
   object-fit: cover !important;
-}
-
-#life-photography .archive-card-body .row .col-6 .mini-thumb {
-  aspect-ratio: 3 / 4 !important;
   object-position: center top !important;
+  display: block !important;
 }
