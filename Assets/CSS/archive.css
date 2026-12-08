@@ -881,7 +881,7 @@ body.archive-body .global-nav {
 }
 
 #life-photography .col-sm-6 .archive-img-wrap {
-  aspect-ratio: auto !important;
+  aspect-ratio: 16 / 10 !important;
   height: auto !important;
   padding: 0 !important;
   background: transparent !important;
@@ -889,7 +889,8 @@ body.archive-body .global-nav {
 
 #life-photography .col-sm-6 .archive-img {
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   object-fit: cover !important;
+  object-position: center center !important;
   display: block !important;
 }
