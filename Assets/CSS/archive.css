@@ -1,7 +1,7 @@
 /* =========================================================
    Assets/CSS/archive.css
    Visual Studies, Design Lab & Life Photography Gallery
-   Centered Hero & Uncropped Gallery Framing
+   Centered Hero & Border-Hugging Masonry Cards (Zero Empty Space)
    ========================================================= */
 
 /* --- Page Base (Aligned with about.css) --- */
@@ -33,17 +33,17 @@ body.archive-body .global-nav {
   padding: 0 32px;
 }
 
-/* --- Top Botanical Hero Banner (Strictly Centered like about.css) --- */
+/* --- Top Botanical Hero Banner (Strictly Centered) --- */
 .archive-banner {
   position: relative;
   width: 100%;
-  min-height: 280px;
+  min-height: 270px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 72px 24px 64px;
+  padding: 70px 24px 60px;
   background-image: linear-gradient(
     rgba(246, 244, 238, 0.45),
     rgba(246, 244, 238, 0.72)
@@ -102,7 +102,7 @@ body.archive-body .global-nav {
   justify-content: center;
   align-items: center;
   gap: 12px;
-  margin: 30px auto 0;
+  margin: 28px auto 0;
 }
 
 .filter-btn {
@@ -112,7 +112,7 @@ body.archive-body .global-nav {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
@@ -137,7 +137,7 @@ body.archive-body .global-nav {
 
 /* --- Section Vertical Rhythm & Headers --- */
 .archive-section {
-  padding: 68px 0;
+  padding: 64px 0;
   animation: fadeInSection 0.4s ease;
 }
 
@@ -151,7 +151,7 @@ body.archive-body .global-nav {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(92, 107, 101, 0.2);
 }
@@ -184,9 +184,35 @@ body.archive-body .global-nav {
   line-height: 1.55;
 }
 
-/* --- Compact Gallery Cards (Balanced Image-to-Text Ratio) --- */
+/* --- Compact 3-Column Masonry Layout (Eliminates Empty Side Space) --- */
+.archive-section .row {
+  display: block;
+  column-count: 3;
+  column-gap: 22px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.archive-section .row > [class*="col-"] {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 22px;
+  display: inline-block;
+}
+
+/* --- Flatten Nested Rows inside Section 03 --- */
+#life-photography .col-lg-7 > .row {
+  column-count: 1;
+  margin-bottom: 0;
+}
+
+/* --- Glassmorphic Gallery Cards --- */
 .archive-card {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
@@ -196,6 +222,7 @@ body.archive-body .global-nav {
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  height: auto !important;
 }
 
 .archive-card:hover {
@@ -204,32 +231,21 @@ body.archive-body .global-nav {
   border-color: var(--accent-amber);
 }
 
-/* --- Uncropped Gallery Matting Frame (Shows 100% of Every Image) --- */
+/* --- Natural-Ratio Image Frame (Hugs Image Tightly, Zero Empty Sides) --- */
 .archive-img-wrap {
   position: relative;
   width: 100%;
-  height: 230px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: auto;
+  padding: 0;
   overflow: hidden;
-  background: rgba(246, 244, 238, 0.75);
+  background: transparent;
   border-bottom: 1px solid rgba(92, 107, 101, 0.12);
-}
-
-/* --- Slightly Taller Frame for Vertical Travel Collages --- */
-#life-photography .row:last-child .archive-img-wrap {
-  height: 270px;
 }
 
 .archive-img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
+  height: auto;
   display: block;
-  border-radius: 6px;
   transition: transform 0.4s ease;
 }
 
@@ -243,41 +259,40 @@ body.archive-body .global-nav {
   top: 10px;
   right: 10px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(92, 107, 101, 0.2);
+  border: 1px solid rgba(92, 107, 101, 0.18);
   padding: 4px 10px;
   border-radius: 50rem;
-  box-shadow: 0 3px 10px rgba(42, 51, 48, 0.06);
+  box-shadow: 0 3px 10px rgba(42, 51, 48, 0.08);
   z-index: 2;
 }
 
 /* --- Card Typography & Content Body --- */
 .archive-card-body {
-  padding: 20px 22px 22px;
-  flex: 1;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
 }
 
 .archive-meta {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
   color: #4A6B5D;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .archive-card-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.16rem;
   font-weight: 600;
   color: var(--text-main);
   margin-bottom: 8px;
@@ -286,28 +301,24 @@ body.archive-body .global-nav {
 
 .archive-card-desc {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.68;
+  font-size: 0.88rem;
+  line-height: 1.65;
   color: var(--text-muted);
   margin: 0;
 }
 
-/* --- Uncropped Secondary Collage Thumbnails (MSPC, HTM 2030, PJ's) --- */
+/* --- Natural-Ratio Secondary Collage Thumbnails --- */
 .mini-gallery {
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid rgba(92, 107, 101, 0.16);
-  background: rgba(246, 244, 238, 0.65);
-  padding: 6px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .mini-thumb {
   width: 100%;
-  height: 115px;
-  object-fit: contain;
+  height: auto !important;
   display: block;
-  border-radius: 4px;
   transition: transform 0.35s ease;
 }
 
@@ -317,6 +328,10 @@ body.archive-body .global-nav {
 
 /* --- Responsive Adjustments (Tablet & Mobile) --- */
 @media (max-width: 991px) {
+  .archive-section .row {
+    column-count: 2;
+  }
+
   .section-header-row {
     flex-direction: column;
     align-items: flex-start;
@@ -328,7 +343,11 @@ body.archive-body .global-nav {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 576px) {
+  .archive-section .row {
+    column-count: 1;
+  }
+
   .archive-container {
     padding: 0 20px;
   }
@@ -349,14 +368,6 @@ body.archive-body .global-nav {
 
   .archive-section {
     padding: 48px 0;
-  }
-
-  .archive-img-wrap {
-    height: 200px;
-  }
-
-  .archive-card-body {
-    padding: 18px;
   }
 
   .filter-btn {
