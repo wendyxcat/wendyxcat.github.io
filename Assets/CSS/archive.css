@@ -758,3 +758,30 @@ body.archive-body .global-nav {
   object-fit: contain !important;
   object-position: center !important;
 }
+
+/* =========================================================
+   Refinements v8: Readable Menu Typography & Equal Watercolor Size
+   ========================================================= */
+
+/* 1. Enlarge HTM 2030 vertical menu card so every dish name is crisp and readable */
+#design-lab .col-md-4:nth-child(3) .mini-gallery {
+  height: 310px !important;
+  max-height: 310px !important;
+  padding: 12px !important;
+}
+
+#design-lab .col-md-4:nth-child(3) .mini-thumb {
+  width: auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* 2. Standardize all 3 floating watercolor illustrations to the exact same visual box */
+.archive-mascot-img {
+  width: 300px !important;
+  height: 230px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  border-radius: 18px;
+}
