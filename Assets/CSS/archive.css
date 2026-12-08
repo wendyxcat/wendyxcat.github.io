@@ -636,21 +636,43 @@ body.archive-body .global-nav {
 }
 
 /* =========================================================
-   Refinements v4: Uncropped Dual Beverage Photos & Tight Card Bottom
+   Refinements v4: Equal-Height Aligned Cards & Uncropped Sub-Photos
    ========================================================= */
 
-/* 1. Let the Mixology card hug its content tightly without stretching downward */
+/* 1. Restore equal height across cards in the same row */
 #design-lab .col-md-4:nth-child(4) .archive-card {
-  height: auto !important;
-  align-self: start;
+  height: 100% !important;
+  align-self: stretch;
 }
 
-/* 2. Match the exact natural aspect ratio of the two beverage photos so zero edges are cropped */
+/* 2. Match the bottom dual-photo row height to .mini-gallery (185px) */
+.mini-gallery {
+  height: 185px;
+  margin-top: auto;
+}
+
+#design-lab .archive-card-body .row {
+  margin-top: auto !important;
+  padding-top: 14px;
+}
+
+#design-lab .archive-card-body .row .col-6 {
+  height: 185px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  background: rgba(246, 244, 238, 0.78);
+  padding: 6px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Keep both beverage photos 100% uncropped inside the 185px frame */
 #design-lab .archive-card-body .row .mini-thumb {
   width: 100%;
-  height: auto !important;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
+  height: 100% !important;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 6px;
 }
