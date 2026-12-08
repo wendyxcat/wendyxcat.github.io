@@ -7,10 +7,10 @@
   <!-- Shared Global Stylesheet (Includes Contact Form & Sky Garden Styles) -->
   <link rel="stylesheet" href="Assets/CSS/mystyle.css">
 </head>
-<body>
+<body style="padding-top: 0;">
 
-  <!-- Top Global Navigation Bar (Aligned Across All Pages) -->
-  <header class="global-nav top-nav">
+  <!-- Top Global Navigation Bar (Scrolls Naturally, Aligned with About & Archive) -->
+  <header class="global-nav top-nav" style="position: relative;">
     <a href="index.html" class="logo" aria-label="Wendy Home">Wendy</a>
     <nav aria-label="Main navigation">
       <ul>
@@ -27,20 +27,28 @@
   </header>
 
   <!-- Decorative Ambient Sky Garden Elements -->
-  <div class="cloud cloud1" aria-hidden="true"></div>
-  <div class="cloud cloud2" aria-hidden="true"></div>
-  <div class="cloud cloud3" aria-hidden="true"></div>
   <div class="petal petal1" aria-hidden="true"></div>
   <div class="petal petal2" aria-hidden="true"></div>
   <div class="petal petal3" aria-hidden="true"></div>
   <div class="petal petal4" aria-hidden="true"></div>
 
-  <!-- Main Contact Content Container (Uses .page-container from mystyle.css) -->
-  <main class="page-container">
-    <h1 class="page-title">Contact</h1>
-    <p style="font-size: 1.18rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 32px;">
-      Thank you for visiting my portfolio. If you have questions about my coursework, want to share internship or job opportunities, or would like to connect, feel free to send me a message below.
-    </p>
+  <!-- Botanical Hero Banner (Matches About & Archive 100%) -->
+  <section style="position: relative; width: 100%; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 24px 64px; background-image: linear-gradient(rgba(246, 244, 238, 0.45), rgba(246, 244, 238, 0.72)), url('Assets/IMG/Flowers.png'); background-size: cover; background-position: center; background-attachment: fixed; border-bottom: 1px solid var(--glass-border);">
+    <div style="width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--text-main); margin: 0 auto 10px; text-align: center;">
+        CONTACT · SKY GARDEN
+      </p>
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 3rem; font-weight: 500; color: var(--text-main); text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85); margin: 0 auto; text-align: center;">
+        Contact
+      </h1>
+      <p style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--text-muted); max-width: 640px; margin: 14px auto 0; line-height: 1.6; text-align: center;">
+        Thank you for visiting my portfolio. If you have questions about my coursework, want to share internship or job opportunities, or would like to connect, feel free to send me a message below.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Contact Content Container -->
+  <main class="page-container" style="margin-top: 52px;">
 
     <!-- Two-Column Responsive Grid Using .work-grid from mystyle.css -->
     <div class="work-grid" style="align-items: start;">
