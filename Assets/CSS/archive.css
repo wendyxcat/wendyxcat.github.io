@@ -627,3 +627,10 @@ body.archive-body .global-nav {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-7px); }
 }
+
+/* Keep faces centered at the top for vertical graduation portraits */
+.archive-card-body .row .mini-thumb {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
