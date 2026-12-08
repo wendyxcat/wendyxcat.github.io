@@ -823,27 +823,38 @@ body.archive-body .global-nav {
 /* =========================================================
    Refinements v10: Full-Bleed Edge-to-Edge Photos Everywhere
    ========================================================= */
-.archive-card-body .row .col-6 {
+#design-lab .archive-card-body .row,
+#life-photography .archive-card-body .row {
+  align-items: start !important;
+}
+
+#design-lab .archive-card-body .row .col-6,
+#life-photography .archive-card-body .row .col-6 {
+  width: 100% !important;
   height: auto !important;
+  min-height: 0 !important;
   max-height: none !important;
   aspect-ratio: 1 / 1 !important;
-  padding: 0 !important;
-  background: transparent !important;
+  padding: 6px !important;
+  background: #FAF8F5 !important;
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
-.archive-card-body .row .col-6 .mini-thumb,
-#design-lab .archive-card-body .row .mini-thumb,
-#life-photography .archive-card-body .row .mini-thumb {
+#design-lab .archive-card-body .row .col-6 .mini-thumb,
+#life-photography .archive-card-body .row .col-6 .mini-thumb {
   width: 100% !important;
   height: 100% !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  object-position: center 25% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   padding: 0 !important;
-  border-radius: 0 !important;
+  border-radius: 6px !important;
   display: block !important;
 }
