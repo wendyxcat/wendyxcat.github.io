@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Wendy | Sky Garden</title>
+  <!-- Shared Global Stylesheet (Includes Contact Form & Sky Garden Styles) -->
+  <link rel="stylesheet" href="Assets/CSS/mystyle.css">
+</head>
+<body>
+
+  <!-- Top Global Navigation Bar (Aligned Across All Pages) -->
+  <header class="global-nav top-nav">
+    <a href="index.html" class="logo" aria-label="Wendy Home">Wendy</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Top-Right Circular Spinning Reading Dragon Emblem -->
+    <div class="top-dragon-badge" title="Year of the Dragon · Sky Garden">
+      <img src="Assets/IMG/Logo.jpg" alt="Cute reading dragon logo" class="dragon-logo-img">
+    </div>
+  </header>
+
+  <!-- Decorative Ambient Sky Garden Elements -->
+  <div class="cloud cloud1" aria-hidden="true"></div>
+  <div class="cloud cloud2" aria-hidden="true"></div>
+  <div class="cloud cloud3" aria-hidden="true"></div>
+  <div class="petal petal1" aria-hidden="true"></div>
+  <div class="petal petal2" aria-hidden="true"></div>
+  <div class="petal petal3" aria-hidden="true"></div>
+  <div class="petal petal4" aria-hidden="true"></div>
+
+  <!-- Main Contact Content Container (Uses .page-container from mystyle.css) -->
+  <main class="page-container">
+    <h1 class="page-title">Get in Touch</h1>
+    <p style="font-size: 1.18rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 32px;">
+      Whether you would like to discuss information architecture, UX research, database systems, or creative collaborations, feel free to send a message below or connect through my social channels.
+    </p>
+
+    <!-- Two-Column Responsive Grid Using .work-grid from mystyle.css -->
+    <div class="work-grid" style="align-items: start;">
+
+      <!-- Left Column: Direct Message Form (Uses .contact-form, .form-group, .submit-btn) -->
+      <section aria-labelledby="message-heading">
+        <form class="contact-form" id="contactForm" action="mailto:wendi.xie@mail.mcgill.ca" method="post" enctype="text/plain">
+          <h2 id="message-heading" style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--text-main); margin-bottom: 4px;">
+            Send a Message
+          </h2>
+
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" name="Name" placeholder="e.g., Alex Chen" required>
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">Email Address</label>
+            <input type="email" id="senderEmail" name="Email" placeholder="e.g., alex@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="messageSubject">Subject</label>
+            <input type="text" id="messageSubject" name="Subject" placeholder="Academic Inquiry / Project Collaboration" required>
+          </div>
+
+          <div class="form-group">
+            <label for="messageBody">Message</label>
+            <textarea id="messageBody" name="Message" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message →</button>
+          <p id="formStatus" role="status" aria-live="polite" style="font-size: 0.95rem; color: #4A6B5D; margin-top: 4px; display: none;"></p>
+        </form>
+      </section>
+
+      <!-- Right Column: Direct Channels & Location Info (Uses .work-card from mystyle.css) -->
+      <aside aria-labelledby="channels-heading" style="display: flex; flex-direction: column; gap: 22px;">
+        <div class="work-card">
+          <h2 id="channels-heading" style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--text-main); margin-bottom: 12px;">
+            Direct Channels
+          </h2>
+          <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 18px;">
+            Based in <strong>Montreal, QC, Canada</strong> · Currently pursuing a Master of Information Studies (MISt) at McGill University.
+          </p>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 1.05rem;">
+            <li>
+              <strong style="color: var(--text-main);">Email:</strong><br>
+              <a href="mailto:wendi.xie@mail.mcgill.ca" style="color: #4A6B5D; text-decoration: none; border-bottom: 1px solid var(--accent-amber);">
+                wendi.xie@mail.mcgill.ca
+              </a>
+            </li>
+            <li>
+              <strong style="color: var(--text-main);">LinkedIn:</strong><br>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style="color: #4A6B5D; text-decoration: none; border-bottom: 1px solid var(--accent-amber);">
+                https://linkedin.com
+              </a>
+            </li>
+            <li>
+              <strong style="color: var(--text-main);">Instagram (Visual Journal):</strong><br>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style="color: #4A6B5D; text-decoration: none; border-bottom: 1px solid var(--accent-amber);">
+                @wendyord366
+              </a>
+            </li>
+            <li>
+              <strong style="color: var(--text-main);">GitHub:</strong><br>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: #4A6B5D; text-decoration: none; border-bottom: 1px solid var(--accent-amber);">
+                github.com (Portfolio &amp; Lab Repositories)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Availability & Response Note Card -->
+        <div class="work-card">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--text-main); margin-bottom: 8px;">
+            Collaboration &amp; Availability
+          </h3>
+          <p style="font-size: 1.02rem; line-height: 1.7; color: var(--text-muted);">
+            Open to <strong>UX / Information Architecture</strong> internships, <strong>data &amp; AI evaluation</strong> research assistantships, and remote web content projects. I typically respond within 24–48 hours.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Minimalist Editorial Footer (Aligned Across All Pages) -->
+  <footer class="minimal-footer">
+    <div class="footer-top-row">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="works.html">WORKS</a></li>
+          <li><a href="archive.html">ARCHIVE</a></li>
+          <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <!-- Social Links: Instagram, Email, LinkedIn -->
+      <div class="footer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="mailto:wendi.xie@mail.mcgill.ca" aria-label="Send Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Wendi Xie. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Lightweight Form Feedback Script -->
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function () {
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Opening your email client to send your message to Wendy...';
+      status.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
