@@ -299,9 +299,13 @@ body.archive-body .global-nav {
   background: transparent;
 }
 
-#life-photography .col-lg-6 .archive-img {
+#life-photography .col-sm-6 .archive-img {
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
+}
+
+#life-photography .col-sm-6:nth-of-type(5) .archive-img {
+  object-position: 62% center;
 }
 
 .archive-card:hover .archive-img {
@@ -485,6 +489,10 @@ body.archive-body .global-nav {
   height: 100% !important;
   object-fit: cover !important;
   object-position: center 15%;
+}
+
+#life-photography .archive-card-body .row .col-6:first-child .mini-thumb {
+  object-position: center 0%;
 }
 
 .archive-card:hover .mini-thumb {
