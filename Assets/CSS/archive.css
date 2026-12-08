@@ -847,3 +847,40 @@ body.archive-body .global-nav {
   object-fit: cover !important;
   object-position: center top !important;
 }
+
+/* =========================================================
+   Refinements v11: Blurred Ambient Backdrop + 100% Uncropped Image
+   ========================================================= */
+
+.archive-img-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Blurred ambient fill layer behind the image (eliminates empty side bars) */
+.archive-img-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.96) saturate(1.1);
+  transform: scale(1.15);
+  z-index: 0;
+}
+
+/* Foreground image stays 100% complete and crisp without cropping */
+.archive-img {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  backdrop-filter: blur(2px);
+}
