@@ -825,8 +825,8 @@ body.archive-body .global-nav {
    ========================================================= */
 /* 1. Design Lab (Mixology & Wine dual photos): Use 1:1 square so their height matches the left menu box naturally without a huge empty gap above them */
 #design-lab .archive-card-body .row {
-  margin-top: 18px !important;
-  padding-top: 0 !important;
+  margin-top: auto !important;
+  padding-top: 22px !important;
 }
 
 #design-lab .archive-card-body .row .col-6 {
