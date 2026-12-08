@@ -1,7 +1,7 @@
 /* =========================================================
    Assets/CSS/archive.css
    Visual Studies, Design Lab & Life Photography Gallery
-   Centered Hero & Balanced Bootstrap Grid (Zero Empty Space)
+   Clean 2-Column Grid, Generous Spacing & Proportional Images
    ========================================================= */
 
 /* --- Page Base (Aligned with about.css) --- */
@@ -43,7 +43,7 @@ body.archive-body .global-nav {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 70px 24px 60px;
+  padding: 72px 24px 64px;
   background-image: linear-gradient(
     rgba(246, 244, 238, 0.45),
     rgba(246, 244, 238, 0.72)
@@ -137,13 +137,7 @@ body.archive-body .global-nav {
 
 /* --- Section Vertical Rhythm & Headers --- */
 .archive-section {
-  padding: 64px 0;
-  animation: fadeInSection 0.4s ease;
-}
-
-@keyframes fadeInSection {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  padding: 72px 0;
 }
 
 .section-header-row {
@@ -151,8 +145,8 @@ body.archive-body .global-nav {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 14px;
+  margin-bottom: 36px;
+  padding-bottom: 16px;
   border-bottom: 1px solid rgba(92, 107, 101, 0.2);
 }
 
@@ -163,12 +157,12 @@ body.archive-body .global-nav {
   font-weight: 700;
   letter-spacing: 2.2px;
   color: #4A6B5D;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .editorial-heading {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   font-weight: 600;
   color: var(--text-main);
   margin: 0;
@@ -176,12 +170,49 @@ body.archive-body .global-nav {
 
 .section-note {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   max-width: 380px;
   margin: 0;
   text-align: right;
-  line-height: 1.55;
+  line-height: 1.6;
+}
+
+/* --- Balanced 2-Column CSS Grid (Generous Gap Between Every Card) --- */
+.archive-section .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin: 0 0 32px 0 !important;
+}
+
+.archive-section .row:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Reset Bootstrap column widths so CSS Grid controls spacing cleanly */
+.archive-section .row > [class*="col-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Flatten nested column wrapper in Section 03 so all cards sit in the 2-column grid */
+#life-photography .col-lg-7 {
+  display: contents;
+}
+
+#life-photography .col-lg-7 > .row {
+  display: contents !important;
+}
+
+/* Keep small 2-photo row inside PJ's card side-by-side */
+.archive-card-body .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 14px 0 0 0 !important;
 }
 
 /* --- Glassmorphic Gallery Cards --- */
@@ -190,34 +221,45 @@ body.archive-body .global-nav {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(42, 51, 48, 0.04);
+  box-shadow: 0 10px 28px rgba(42, 51, 48, 0.04);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .archive-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(42, 51, 48, 0.08);
+  box-shadow: 0 16px 36px rgba(42, 51, 48, 0.08);
   border-color: var(--accent-amber);
 }
 
-/* --- Natural-Ratio Image Frame (Hugs Image Tightly, Zero Empty Sides) --- */
+/* --- Proportional Image Container (No Oversized Heights, No Side Gaps) --- */
 .archive-img-wrap {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: rgba(246, 244, 238, 0.55);
+  background: rgba(246, 244, 238, 0.85);
   border-bottom: 1px solid rgba(92, 107, 101, 0.12);
 }
 
 .archive-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   display: block;
   transition: transform 0.4s ease;
+}
+
+/* Use uncropped contain mode ONLY for wide 4-stage art & report covers */
+#visual-art .archive-img,
+#design-lab .col-lg-6:first-child .archive-img {
+  object-fit: contain;
+  padding: 10px;
 }
 
 .archive-card:hover .archive-img {
@@ -232,12 +274,12 @@ body.archive-body .global-nav {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   color: var(--text-main);
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(92, 107, 101, 0.18);
+  border: 1px solid rgba(92, 107, 101, 0.2);
   padding: 4px 11px;
   border-radius: 50rem;
   box-shadow: 0 3px 10px rgba(42, 51, 48, 0.08);
@@ -246,7 +288,7 @@ body.archive-body .global-nav {
 
 /* --- Card Typography & Content Body --- */
 .archive-card-body {
-  padding: 20px 22px 22px;
+  padding: 22px 24px 24px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -256,7 +298,7 @@ body.archive-body .global-nav {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #4A6B5D;
   margin-bottom: 5px;
@@ -264,44 +306,39 @@ body.archive-body .global-nav {
 
 .archive-card-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   line-height: 1.35;
 }
 
 .archive-card-desc {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--text-muted);
   margin: 0;
 }
 
-/* --- Secondary Collage Thumbnails (MSPC, HTM 2030, PJ's) --- */
+/* --- Unstretched Secondary Thumbnails (Proportional 4:3, Never Squashed) --- */
 .mini-gallery {
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(92, 107, 101, 0.16);
-  margin-top: auto;
-  padding-top: 0;
-}
-
-.mini-gallery-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
+  border: 1px solid rgba(92, 107, 101, 0.18);
+  margin-top: 14px;
+  aspect-ratio: 16 / 10;
+  background: rgba(246, 244, 238, 0.7);
 }
 
 .mini-thumb {
   width: 100%;
-  height: auto;
+  height: 100% !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
   display: block;
-  border-radius: 6px;
-  border: 1px solid rgba(92, 107, 101, 0.16);
+  border-radius: 8px;
   transition: transform 0.35s ease;
 }
 
@@ -323,6 +360,11 @@ body.archive-body .global-nav {
 }
 
 @media (max-width: 768px) {
+  .archive-section .row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .archive-container {
     padding: 0 20px;
   }
@@ -344,9 +386,5 @@ body.archive-body .global-nav {
   .archive-section {
     padding: 48px 0;
   }
-
-  .filter-btn {
-    font-size: 0.74rem;
-    padding: 7px 14px;
-  }
 }
+
