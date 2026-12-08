@@ -530,3 +530,72 @@ body.archive-body .global-nav {
     padding: 48px 0;
   }
 }
+
+/* =========================================================
+   Refinements v5: Uniform Row Image-Box Heights & Zero Cropping
+   ========================================================= */
+
+/* 1. Visual Art Row: Equal 220px height for both wide 4-stage artworks */
+#visual-art .archive-img-wrap {
+  aspect-ratio: auto !important;
+  height: 220px !important;
+  padding: 10px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.85);
+}
+
+#visual-art .archive-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 2. Design & Research Lab: Equal 265px height across every card's top image */
+#design-lab .archive-img-wrap {
+  aspect-ratio: auto !important;
+  height: 265px !important;
+  padding: 10px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.85);
+}
+
+#design-lab .archive-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 3. Life & Photography: Equal 320px height across ALL cards (Portrait, Scenic & IG Grids) */
+#life-photography .archive-img-wrap {
+  aspect-ratio: auto !important;
+  height: 320px !important;
+  padding: 10px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.85);
+}
+
+#life-photography .archive-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Mobile adjustment so image boxes scale comfortably on phones */
+@media (max-width: 768px) {
+  #visual-art .archive-img-wrap {
+    height: 180px !important;
+  }
+  #design-lab .archive-img-wrap {
+    height: 220px !important;
+  }
+  #life-photography .archive-img-wrap {
+    height: 260px !important;
+  }
+}
