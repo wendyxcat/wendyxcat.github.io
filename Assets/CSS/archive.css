@@ -661,3 +661,49 @@ body.archive-body .global-nav {
 #design-lab.archive-section {
   padding-top: 24px !important;
 }
+
+/* =========================================================
+   Refinements v6: Align MSPC Card & Equalize IG Grid Cards
+   ========================================================= */
+
+/* 1. Enlarge MSPC interior collage and tighten gap above it */
+#design-lab .col-lg-6:first-child .mini-gallery {
+  height: 235px !important;
+  margin-top: 18px !important;
+  padding: 6px !important;
+}
+
+#design-lab .col-lg-6:first-child .mini-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* 2. Lock all 4 Instagram Journal cards (Journal 01-04) to uniform 1:1 square frames */
+#life-photography .col-sm-6 .archive-img-wrap {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+#life-photography .col-sm-6 .archive-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* 3. Keep the 2 Travel Collages (Xi'an & Huashan) in uniform 3:4 portrait frames */
+#life-photography .col-lg-6 .archive-img-wrap {
+  aspect-ratio: 3 / 4 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+#life-photography .col-lg-6 .archive-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
