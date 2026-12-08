@@ -823,34 +823,46 @@ body.archive-body .global-nav {
 /* =========================================================
    Refinements v10: Full-Bleed Edge-to-Edge Photos Everywhere
    ========================================================= */
-#design-lab .archive-card-body .row,
-#life-photography .archive-card-body .row {
-  align-items: start !important;
+/* 1. Design Lab (Mixology & Wine dual photos): Use 1:1 square so their height matches the left menu box naturally without a huge empty gap above them */
+#design-lab .archive-card-body .row {
+  margin-top: 18px !important;
+  padding-top: 0 !important;
 }
 
-#design-lab .archive-card-body .row .col-6,
-#life-photography .archive-card-body .row .col-6 {
-  width: 100% !important;
+#design-lab .archive-card-body .row .col-6 {
+  aspect-ratio: 1 / 1 !important;
   height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: 3 / 2 !important;
   padding: 0 !important;
-  background: transparent !important;
-  border: 1px solid rgba(92, 107, 101, 0.16) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
-  display: block !important;
 }
 
-#design-lab .archive-card-body .row .col-6 .mini-thumb,
+#design-lab .archive-card-body .row .col-6 .mini-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* 2. Life Photography (Graduation & PJ's Kitchen dual photos): Keep 4:3 with top-aligned framing so graduation heads are never cropped */
+#life-photography .archive-card-body .row {
+  margin-top: 16px !important;
+  padding-top: 0 !important;
+}
+
+#life-photography .archive-card-body .row .col-6 {
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
 #life-photography .archive-card-body .row .col-6 .mini-thumb {
   width: 100% !important;
   height: 100% !important;
-  aspect-ratio: 3 / 2 !important;
+  aspect-ratio: 4 / 3 !important;
   object-fit: cover !important;
-  object-position: center !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  display: block !important;
+  object-position: center 12% !important;
 }
