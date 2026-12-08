@@ -1,7 +1,7 @@
 /* =========================================================
    Assets/CSS/archive.css
    Visual Studies, Design Lab & Life Photography Gallery
-   Clean 2-Column Grid, Generous Spacing & Proportional Images
+   Clean 2-Column Grid, Generous Spacing & Uncropped Images
    ========================================================= */
 
 /* --- Page Base (Aligned with about.css) --- */
@@ -178,7 +178,7 @@ body.archive-body .global-nav {
   line-height: 1.6;
 }
 
-/* --- Balanced 2-Column CSS Grid (Generous Gap Between Every Card) --- */
+/* --- Balanced 2-Column CSS Grid (Generous Gap Between Cards) --- */
 .archive-section .row {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr);
@@ -190,7 +190,6 @@ body.archive-body .global-nav {
   margin-bottom: 0 !important;
 }
 
-/* Reset Bootstrap column widths so CSS Grid controls spacing cleanly */
 .archive-section .row > [class*="col-"] {
   width: 100% !important;
   max-width: 100% !important;
@@ -198,21 +197,13 @@ body.archive-body .global-nav {
   margin: 0 !important;
 }
 
-/* Flatten nested column wrapper in Section 03 so all cards sit in the 2-column grid */
+/* Flatten nested column wrapper in Section 03 */
 #life-photography .col-lg-7 {
   display: contents;
 }
 
 #life-photography .col-lg-7 > .row {
   display: contents !important;
-}
-
-/* Keep small 2-photo row inside PJ's card side-by-side */
-.archive-card-body .row {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 14px 0 0 0 !important;
 }
 
 /* --- Glassmorphic Gallery Cards --- */
@@ -236,7 +227,7 @@ body.archive-body .global-nav {
   border-color: var(--accent-amber);
 }
 
-/* --- Proportional Image Container (No Oversized Heights, No Side Gaps) --- */
+/* --- Image Framing & Aspect Ratios --- */
 .archive-img-wrap {
   position: relative;
   width: 100%;
@@ -255,11 +246,39 @@ body.archive-body .global-nav {
   transition: transform 0.4s ease;
 }
 
-/* Use uncropped contain mode ONLY for wide 4-stage art & report covers */
-#visual-art .archive-img,
+/* Wide 21:9 framing for 4-stage visual art (no bottom blank space) */
+#visual-art .archive-img-wrap {
+  aspect-ratio: 21 / 9;
+  padding: 6px;
+}
+
+#visual-art .archive-img {
+  object-fit: contain;
+}
+
+/* Uncropped 4:3 framing for MSPC report cover */
+#design-lab .col-lg-6:first-child .archive-img-wrap {
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+}
+
 #design-lab .col-lg-6:first-child .archive-img {
   object-fit: contain;
-  padding: 10px;
+}
+
+/* 100% Uncropped full display for Instagram grids & travel collages */
+#life-photography .row:not(:first-child) .archive-img-wrap {
+  aspect-ratio: auto;
+  height: auto;
+  padding: 8px;
+  background: rgba(246, 244, 238, 0.8);
+}
+
+#life-photography .row:not(:first-child) .archive-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .archive-card:hover .archive-img {
@@ -316,34 +335,158 @@ body.archive-body .global-nav {
 .archive-card-desc {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.9rem;
-  line-height: 1.68;
+  line-height: 1.72;
+  letter-spacing: 0.2px;
   color: var(--text-muted);
   margin: 0;
 }
 
-/* --- Unstretched Secondary Thumbnails (Proportional 4:3, Never Squashed) --- */
+/* --- Notion Qualitative Study Callout & 2x2 Icon Grid --- */
+.notion-insight-box {
+  margin-top: 22px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: rgba(220, 229, 224, 0.45);
+  border-left: 3px solid #4A6B5D;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  letter-spacing: 0.2px;
+  color: var(--text-muted);
+}
+
+.notion-insight-box strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.notion-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pillar-item {
+  background: rgba(246, 244, 238, 0.85);
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-item span {
+  font-size: 1.05rem;
+}
+
+/* --- Equal-Height Secondary Thumbnails (185px Centered & Uncropped) --- */
 .mini-gallery {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(92, 107, 101, 0.18);
-  margin-top: 14px;
-  aspect-ratio: 16 / 10;
-  background: rgba(246, 244, 238, 0.7);
+  margin-top: auto;
+  padding: 8px;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.78);
 }
 
 .mini-thumb {
   width: 100%;
-  height: 100% !important;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
+  height: auto !important;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
-  border-radius: 8px;
+  border-radius: 6px;
   transition: transform 0.35s ease;
+}
+
+.archive-card-body .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: auto 0 0 0 !important;
+  padding-top: 14px;
+}
+
+.archive-card-body .row .col-6 {
+  height: 185px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  background: rgba(246, 244, 238, 0.78);
+  padding: 6px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#life-photography .archive-card-body .row .mini-thumb {
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .archive-card:hover .mini-thumb {
   transform: scale(1.02);
+}
+
+/* --- Bottom Icon & Metadata Bar on Single-Image Cards --- */
+.card-footer-tags {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(92, 107, 101, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #4A6B5D;
+}
+
+/* --- Borderless Floating Watercolor Spot Illustrations --- */
+.archive-mascot-spot {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.archive-mascot-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 18px;
+  mix-blend-mode: multiply;
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.mascot-caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  max-width: 300px;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
 }
 
 /* --- Responsive Adjustments (Tablet & Mobile) --- */
@@ -386,293 +529,4 @@ body.archive-body .global-nav {
   .archive-section {
     padding: 48px 0;
   }
-}
-
-/* --- Floating Watercolor Mascot Spot (No Card Box) --- */
-.archive-mascot-spot {
-  text-align: center;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.archive-mascot-img {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-  border-radius: 18px;
-  mix-blend-mode: multiply;
-  animation: gentleFloat 4.5s ease-in-out infinite;
-}
-
-.mascot-caption {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--text-muted);
-  margin-top: 12px;
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
-}
-
-/* =========================================================
-   Refinements: Tighter Art Frames, Uncropped Mini-Thumbs,
-   Bottom Tag Bars & Animated Closing Card
-   ========================================================= */
-
-/* 1. Fix excess white space below wide 4-stage art images */
-#visual-art .archive-img-wrap {
-  aspect-ratio: 21 / 9;
-  padding: 6px;
-}
-
-/* 2. Keep MSPC cover fully visible without tall side gaps */
-#design-lab .col-lg-6:first-child .archive-img-wrap {
-  aspect-ratio: 4 / 3;
-  padding: 8px;
-}
-
-/* 3. Moderate-sized, 100% uncropped secondary thumbnails */
-.mini-gallery {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(92, 107, 101, 0.16);
-  margin-top: 14px;
-  padding: 8px;
-  height: 240px;
-  aspect-ratio: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(246, 244, 238, 0.78);
-}
-
-.mini-thumb {
-  width: 100%;
-  height: 100% !important;
-  aspect-ratio: auto;
-  object-fit: contain;
-  display: block;
-  border-radius: 6px;
-}
-
-/* 4. Bottom icon + metadata bar to fill empty space on text-only cards */
-.card-footer-tags {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(92, 107, 101, 0.22);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: #4A6B5D;
-}
-
-/* 5. Animated Closing Sky Garden Card (Fills the empty slot beside the last photo) */
-.sky-journal-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(220, 229, 224, 0.65));
-  border: 1px dashed rgba(74, 107, 93, 0.35);
-}
-
-.journal-anim-stage {
-  position: relative;
-  height: 170px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(246, 244, 238, 0.55);
-  border-bottom: 1px solid rgba(92, 107, 101, 0.12);
-}
-
-.pulse-ring {
-  position: absolute;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(216, 180, 138, 0.65);
-  animation: pulseAura 3.2s infinite ease-in-out;
-}
-
-.floating-camera {
-  position: relative;
-  z-index: 2;
-  animation: floatIcon 3.6s infinite ease-in-out;
-}
-
-@keyframes pulseAura {
-  0%, 100% { transform: scale(0.92); opacity: 0.45; }
-  50% { transform: scale(1.14); opacity: 0.95; }
-}
-
-@keyframes floatIcon {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.journal-cta-link {
-  display: inline-block;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--text-main);
-  text-decoration: none;
-  padding: 8px 18px;
-  border-radius: 50rem;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--accent-amber);
-  transition: all 0.25s ease;
-}
-
-.journal-cta-link:hover {
-  background: var(--text-main);
-  color: var(--bg-color);
-  transform: translateY(-2px);
-}
-
-/* =========================================================
-   Refinements v2: 240px Mini-Gallery, Notion Icon Pillars,
-   and Floating Watercolor Spot Illustrations
-   ========================================================= */
-
-/* 1. Enlarge secondary thumbnails slightly so details are crisp */
-.mini-gallery {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(92, 107, 101, 0.16);
-  margin-top: 16px;
-  padding: 10px;
-  height: 240px;
-  aspect-ratio: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(246, 244, 238, 0.8);
-}
-
-.mini-thumb {
-  width: 100%;
-  height: 100% !important;
-  aspect-ratio: auto;
-  object-fit: contain;
-  display: block;
-  border-radius: 6px;
-}
-
-/* 2. Notion Qualitative Study 2x2 Icon Grid */
-.notion-pillars {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 16px;
-}
-
-.pillar-item {
-  background: rgba(246, 244, 238, 0.85);
-  border: 1px solid rgba(92, 107, 101, 0.16);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pillar-item span {
-  font-size: 1.05rem;
-}
-
-/* 3. Floating Watercolor Spot Illustrations (Fills Empty Grid Slots) */
-.archive-mascot-spot {
-  text-align: center;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-}
-
-.archive-mascot-img {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-  border-radius: 18px;
-  mix-blend-mode: multiply;
-  animation: gentleFloat 4.5s ease-in-out infinite;
-}
-
-.mascot-caption {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--text-muted);
-  margin-top: 12px;
-  max-width: 300px;
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
-}
-
-/* Keep faces centered at the top for vertical graduation portraits */
-.archive-card-body .row .mini-thumb {
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center top;
-}
-
-/* =========================================================
-   Refinements v4: Equal-Height Aligned Cards & Uncropped Sub-Photos
-   ========================================================= */
-
-/* 1. Restore equal height across cards in the same row */
-#design-lab .col-md-4:nth-child(4) .archive-card {
-  height: 100% !important;
-  align-self: stretch;
-}
-
-/* 2. Match the bottom dual-photo row height to .mini-gallery (185px) */
-.mini-gallery {
-  height: 185px;
-  margin-top: auto;
-}
-
-#design-lab .archive-card-body .row {
-  margin-top: auto !important;
-  padding-top: 14px;
-}
-
-#design-lab .archive-card-body .row .col-6 {
-  height: 185px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid rgba(92, 107, 101, 0.16);
-  background: rgba(246, 244, 238, 0.78);
-  padding: 6px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* 3. Keep both beverage photos 100% uncropped inside the 185px frame */
-#design-lab .archive-card-body .row .mini-thumb {
-  width: 100%;
-  height: 100% !important;
-  aspect-ratio: auto;
-  object-fit: contain;
-  border-radius: 6px;
 }
