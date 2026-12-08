@@ -242,27 +242,42 @@ body.archive-body .global-nav {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #FAF8F5;
+  background: transparent;
   border-bottom: 1px solid rgba(92, 107, 101, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 0;
 }
 
 .archive-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center center;
+  object-fit: cover;
+  object-position: center 20%;
   display: block;
   transition: transform 0.4s ease;
 }
 
-/* Wide 21:9 centered frame for 4-stage visual art */
+/* Wide 21:9 centered frame for 4-stage visual art (uncropped) */
 #visual-art .archive-img-wrap {
   aspect-ratio: 21 / 9;
   padding: 6px;
+  background: #FAF8F5;
+}
+
+/* Keep MSPC report cover & PJ's full-body graduation portrait uncropped */
+#design-lab .col-lg-6:first-child .archive-img-wrap,
+#life-photography .col-lg-7 .col-md-6:first-child .archive-img-wrap {
+  padding: 6px;
+  background: #FAF8F5;
+}
+
+#visual-art .archive-img,
+#design-lab .col-lg-6:first-child .archive-img,
+#life-photography .col-lg-7 .col-md-6:first-child .archive-img {
+  object-fit: contain;
+  object-position: center center;
 }
 
 /* Full-bleed 16:10 uniform height for Instagram Journal 01-04 */
