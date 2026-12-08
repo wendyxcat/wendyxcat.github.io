@@ -785,3 +785,37 @@ body.archive-body .global-nav {
   object-fit: contain !important;
   border-radius: 18px;
 }
+
+/* =========================================================
+   Refinements v9: Equal 310px Bottom Galleries & Larger Watercolor Spots
+   ========================================================= */
+
+/* 1. Sync right-side dual-photo box height (310px) with left-side menu box */
+#design-lab .col-md-4:nth-child(3) .mini-gallery,
+#design-lab .archive-card-body .row .col-6 {
+  height: 310px !important;
+  max-height: 310px !important;
+  padding: 10px !important;
+}
+
+#design-lab .col-md-4:nth-child(3) .mini-thumb,
+#design-lab .archive-card-body .row .mini-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* 2. Enlarge all 3 floating watercolor illustrations so they look balanced and prominent */
+.archive-mascot-img {
+  width: 400px !important;
+  height: 310px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  border-radius: 18px;
+}
+
+.mascot-caption {
+  max-width: 360px !important;
+  font-size: 1.05rem !important;
+}
