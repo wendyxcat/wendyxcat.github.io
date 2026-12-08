@@ -866,3 +866,16 @@ body.archive-body .global-nav {
   object-fit: cover !important;
   object-position: center 12% !important;
 }
+
+/* 1. Give the left menu box comfortable breathing room below text & match height */
+#design-lab .col-md-4:nth-child(3) .mini-gallery {
+  margin-top: 20px !important;
+  height: 255px !important;
+  max-height: 255px !important;
+}
+
+/* 2. Keep right dual beverage photos aligned at the bottom with natural spacing */
+#design-lab .archive-card-body .row {
+  margin-top: auto !important;
+  padding-top: 20px !important;
+}
