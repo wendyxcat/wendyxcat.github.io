@@ -849,28 +849,19 @@ body.archive-body .global-nav {
 }
 
 /* =========================================================
-   Refinements v12: Full-Bleed Right Dual Photos (Zero Gaps) &
-   100% Uncropped Left Tall Images (Readable Text)
+   Refinements v13: Keep Right Dual Photos in Natural 4:3 Landscape
+   (Zero Stretching, Zero Side Gaps)
    ========================================================= */
 
-/* 1. Right-side dual photos (Beverages, Graduation, Kitchen): Zero white gaps, hug photo completely */
-.archive-card-body .row {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 12px !important;
-  margin-top: auto !important;
-  padding-top: 16px !important;
-}
-
 .archive-card-body .row .col-6 {
-  height: 175px !important;
-  max-height: 175px !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 3 !important;
   padding: 0 !important;
   background: transparent !important;
   border: 1px solid rgba(92, 107, 101, 0.16) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
-  display: block !important;
 }
 
 .archive-card-body .row .col-6 .mini-thumb,
@@ -879,36 +870,6 @@ body.archive-body .global-nav {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center 22% !important;
-  display: block !important;
+  object-position: center !important;
   border-radius: 0 !important;
-}
-
-/* 2. Left-side tall single images (HTM 2030 Menu & MSPC Collage): 100% complete & readable with gentle side padding */
-.mini-gallery,
-#design-lab .col-lg-6:first-child .mini-gallery,
-#design-lab .col-md-4:nth-child(3) .mini-gallery {
-  width: 100% !important;
-  max-width: 100% !important;
-  height: 255px !important;
-  max-height: 255px !important;
-  margin-top: auto !important;
-  padding: 8px !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-  border: 1px solid rgba(92, 107, 101, 0.16) !important;
-  background: #FAF8F5 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.mini-thumb,
-#design-lab .col-lg-6:first-child .mini-thumb,
-#design-lab .col-md-4:nth-child(3) .mini-thumb {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  display: block !important;
 }
