@@ -537,3 +537,93 @@ body.archive-body .global-nav {
   color: var(--bg-color);
   transform: translateY(-2px);
 }
+
+/* =========================================================
+   Refinements v2: 240px Mini-Gallery, Notion Icon Pillars,
+   and Floating Watercolor Spot Illustrations
+   ========================================================= */
+
+/* 1. Enlarge secondary thumbnails slightly so details are crisp */
+.mini-gallery {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  margin-top: 16px;
+  padding: 10px;
+  height: 240px;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 244, 238, 0.8);
+}
+
+.mini-thumb {
+  width: 100%;
+  height: 100% !important;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+/* 2. Notion Qualitative Study 2x2 Icon Grid */
+.notion-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.pillar-item {
+  background: rgba(246, 244, 238, 0.85);
+  border: 1px solid rgba(92, 107, 101, 0.16);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-item span {
+  font-size: 1.05rem;
+}
+
+/* 3. Floating Watercolor Spot Illustrations (Fills Empty Grid Slots) */
+.archive-mascot-spot {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.archive-mascot-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 18px;
+  mix-blend-mode: multiply;
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.mascot-caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  max-width: 300px;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
