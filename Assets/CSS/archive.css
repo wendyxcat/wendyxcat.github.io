@@ -599,3 +599,38 @@ body.archive-body .global-nav {
   object-fit: cover;
   display: block;
 }
+
+/* =========================================================
+   Final Override: Uniform 4:3 Full-Bleed Photos Across Cards
+   ========================================================= */
+
+/* Force all photo containers to exact same 4:3 dimensions with zero side gaps */
+#design-lab .archive-img-wrap,
+#life-photography .archive-img-wrap {
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#design-lab .archive-img,
+#life-photography .archive-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  border-radius: 0 !important;
+}
+
+/* Keep MSPC report cover & Visual Art 4-stage drawings uncropped */
+#visual-art .archive-img-wrap {
+  aspect-ratio: 21 / 9 !important;
+  padding: 0 !important;
+}
+
+#visual-art .archive-img,
+#design-lab .col-lg-6:first-child .archive-img {
+  object-fit: contain !important;
+  padding: 8px !important;
+  background: #FAF8F5 !important;
+}
