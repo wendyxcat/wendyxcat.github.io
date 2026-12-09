@@ -388,11 +388,11 @@ body.works-body .global-nav {
 
 .card-img-wrapper {
   position: relative;
-  height: 340px;
+  height: 380px;
   overflow: hidden;
   background-color: #F6F4EE;
   border-bottom: 1px solid rgba(92, 107, 101, 0.14);
-  padding: 16px 16px 12px;
+  padding: 42px 14px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
