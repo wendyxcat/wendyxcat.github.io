@@ -414,6 +414,10 @@ body.works-body .global-nav {
   transform: scale(1.42) !important;
 }
 
+.sky-work-card:hover .work-card-img[style*="translate"] {
+  filter: brightness(1.01);
+}
+
 .card-corner-badge {
   position: absolute;
   top: 12px;
