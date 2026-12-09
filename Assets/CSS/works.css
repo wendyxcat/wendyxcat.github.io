@@ -388,11 +388,11 @@ body.works-body .global-nav {
 
 .card-img-wrapper {
   position: relative;
-  height: 290px;
+  height: 340px;
   overflow: hidden;
-  background: transparent;
+  background-color: #F6F4EE;
   border-bottom: 1px solid rgba(92, 107, 101, 0.14);
-  padding: 12px 14px 8px;
+  padding: 16px 16px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -402,27 +402,29 @@ body.works-body .global-nav {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: none !important;
   mix-blend-mode: multiply;
   transition: transform 0.35s ease;
 }
 
 .sky-work-card:hover .work-card-img {
-  transform: scale(1.02) !important;
+  transform: scale(1.03);
 }
 
 .card-corner-badge {
-  position: static;
-  display: inline-block;
-  align-self: flex-start;
-  margin: 14px 0 0 18px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  white-space: nowrap;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: 50rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
 }
 
 .sky-work-card .card-body {
