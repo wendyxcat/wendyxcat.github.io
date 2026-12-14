@@ -24,6 +24,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+
     <!-- Top-Right Circular Spinning Reading Dragon Emblem -->
     <div class="top-dragon-badge" title="Year of the Dragon · Sky Garden">
       <img src="Assets/IMG/Logo.jpg" alt="Cute reading dragon logo" class="dragon-logo-img">
@@ -185,7 +186,7 @@
                   <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle mb-2">MCGILL INFS 657 · 1NF-3NF &amp; PHP/SQL</span>
                   <h3 class="carousel-project-title">Travel Dining Review — Full-Stack Relational Database</h3>
                   <p class="carousel-project-desc">
-                    Normalized 7-table relational schema (1NF-3NF) paired with a responsive HTML/CSS/PHP/MySQL web application supporting full CRUD operations.
+                    Normalized 7-table relational schema (1NF-3NF) paired with a responsive HTML/PHP/MySQL web application supporting full CRUD operations.
                   </p>
                   <a href="#db-hospitality-section" class="btn btn-sm sky-primary-btn">Explore Schema ↓</a>
                 </div>
@@ -228,14 +229,14 @@
                 </div>
                 <h3 class="card-title work-card-title">SeasonFlow</h3>
                 <p class="card-text work-card-desc">
-                  An AI vision-powered Neo-Chinese beverage system that decodes drink nutrition in 3 seconds, pairing <strong>24 Solar Terms dietary logic</strong> with climate-adaptive warm/cool UI themes and multi-device sync.
+                  A self-designed beverage ordering system that uses AI to check drink nutrition. I built an interface that changes colors based on the weather <strong>(24 Solar Terms)</strong> and can sync between a phone and a store kiosk.
                 </p>
 
                 <!-- Key Deliverables List -->
                 <ul class="work-deliverable-list">
-                  <li><strong>Climate-Adaptive UI:</strong> Dynamic Dusk Purple (-30°C) &amp; Sky Celadon (35°C+) themes</li>
-                  <li><strong>Multi-Terminal Sync:</strong> Real-time handoff across mobile, watch &amp; store kiosk</li>
-                  <li><strong>Validation:</strong> 3-round usability testing (96% task success · 85.0 SUS score)</li>
+                  <li><strong>Weather-Based Colors:</strong>The interface changes to warm purple in freezing weather (-30°C) and cool green in hot summer (35°C+).</li>
+                  <li><strong>Cross-Device Sync:</strong>Users can easily switch between their mobile phone, smartwatch, and the store kiosk.</li>
+                  <li><strong>User Testing:</strong>Conducted 3 rounds of testing, achieving a 96% success rate and an 85.0 SUS score.</li>
                 </ul>
 
                 <!-- Bootstrap Accordion for Deep-Dive -->
@@ -271,13 +272,13 @@
                 </div>
                 <h3 class="card-title work-card-title">RideFlow: Transit Support for Newcomers</h3>
                 <p class="card-text work-card-desc">
-                  A companion transit layer designed for newcomers navigating Montreal's STM bus and metro network, addressing signage anxiety and transfer confusion.
+                  A mobile app designed to help international students and newcomers navigate the Montreal STM bus and metro system, making transfers much easier and less confusing.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>User Research:</strong> Contextual interviews with international students</li>
-                  <li><strong>Prototyping:</strong> High-fidelity interactive Figma flows &amp; micro-alerts</li>
-                  <li><strong>Usability Testing:</strong> 100% task completion across 5 core scenarios</li>
+                  <li><strong>User Research:</strong>Interviewed international students to understand their struggles with public transit</li>
+                  <li><strong>Prototyping:</strong>Designed clickable mobile screens in Figma with clear visual alerts</li>
+                  <li><strong>User Testing:</strong>Achieved a 100% task completion rate across 5 common travel scenarios</li>
                 </ul>
 
                 <div class="accordion sky-accordion mt-auto pt-2" id="accRideFlow">
@@ -289,7 +290,7 @@
                     </h4>
                     <div id="collapseRideFlow" class="accordion-collapse collapse" data-bs-parent="#accRideFlow">
                       <div class="accordion-body">
-                        Identified that existing map apps lack exit-specific landmark cues in winter weather. Added station-exit previews and real-time transfer countdown cards.
+                        During my group's research, I found that regular map apps are confusing in winter because snow covers the landmarks. To solve this, I added preview photos of the station exits and a countdown timer for the next bus or train.
                       </div>
                     </div>
                   </div>
@@ -325,13 +326,13 @@
                 </div>
                 <h3 class="card-title work-card-title">AI Agents on Decathlon Shopping Carts</h3>
                 <p class="card-text work-card-desc">
-                  Evaluated autonomous browser agents on multi-constraint e-commerce cart tasks, tracking SKU accuracy, budget adherence, and human-in-the-loop triggers.
+                  Tested AI agent Martlet to see if they could shop on the Decathlon website. I checked if they could pick the right item sizes, stay within a budget, and add things to the cart.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Models Tested:</strong> GPT-6 Luna vs. Qwen 3.8 27B</li>
-                  <li><strong>Failure Taxonomy:</strong> Variant filter drift &amp; budget overflow</li>
-                  <li><strong>Safety Guardrail:</strong> Mandatory checkout confirmation checkpoints</li>
+                  <li><strong>Models Tested:</strong>GPT-6 Luna vs. Qwen 3.8 27B</li>
+                  <li><strong>Failure Taxonomy:</strong>Variant filter drift &amp; budget overflow</li>
+                  <li><strong>Safety Guardrail:</strong>Mandatory checkout confirmation checkpoints</li>
                 </ul>
 
                 <div class="accordion sky-accordion mt-auto pt-2" id="accAgentEval">
@@ -343,7 +344,7 @@
                     </h4>
                     <div id="collapseAgentEval" class="accordion-collapse collapse" data-bs-parent="#accAgentEval">
                       <div class="accordion-body">
-                        Scored step-level DOM actions across size selection, price caps, and cart reconciliation to pinpoint where autonomous execution requires human intervention.
+                        I recorded the AI's every step (like choosing sizes and checking prices) to find out exactly where they got stuck and needed a human to step in.
                       </div>
                     </div>
                   </div>
@@ -366,13 +367,13 @@
                 </div>
                 <h3 class="card-title work-card-title">RAG Chunking &amp; Evidence Verification</h3>
                 <p class="card-text work-card-desc">
-                  Compared 192-token versus 96-token chunking windows on technical NIST cybersecurity documents to measure citation completeness and hallucination resistance.
+                  Compared different text chunk sizes (192 vs 96 words) to see how AI reads long cybersecurity documents. My goal was to check if the AI could find correct citations and avoid making things up.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Corpus:</strong> NIST AI Risk Management Framework</li>
-                  <li><strong>Metric:</strong> Context recall vs. boundary fragmentation</li>
-                  <li><strong>Defense Layer:</strong> Strict source-grounded refusal prompts</li>
+                  <li><strong>Corpus:</strong>NIST AI Risk Management Framework</li>
+                  <li><strong>Metric:</strong>Context recall vs. boundary fragmentation</li>
+                  <li><strong>Defense Layer:</strong>Strict source-grounded refusal prompts</li>
                 </ul>
 
                 <div class="accordion sky-accordion mt-auto pt-2" id="accRagChunk">
@@ -384,7 +385,7 @@
                     </h4>
                     <div id="collapseRagChunk" class="accordion-collapse collapse" data-bs-parent="#accRagChunk">
                       <div class="accordion-body">
-                        192-token overlapping chunks preserved conditional policy clauses better than 96-token splits, reducing partial-context misinterpretations.
+                        I found that bigger chunks (192 words) kept more context. This helped the AI understand the whole rule, so it didn't misunderstand half-sentences.
                       </div>
                     </div>
                   </div>
@@ -403,17 +404,17 @@
               <div class="card-body d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                   <span class="work-course-tag">Prompt Optimization</span>
-                  <code class="sky-inline-code">Duck.ai Audit</code>
+                  <code class="sky-inline-code">Duck.ai Model Test</code>
                 </div>
                 <h3 class="card-title work-card-title">LLM Prompt Engineering &amp; Model Audit</h3>
                 <p class="card-text work-card-desc">
-                  Iterative prompt refactoring comparing zero-shot baseline queries against role-constrained, rubric-guided prompts across multiple open and proprietary LLMs.
+                  Tested different ways to ask questions to various AI models. I compared simple questions with detailed prompts that gave the AI a specific role and grading rules to see which got better results.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Variables:</strong> Constraint framing, output schema &amp; edge cases</li>
-                  <li><strong>Scoring Rubric:</strong> Actionability, accuracy &amp; tone consistency</li>
-                  <li><strong>Outcome:</strong> Eliminated vague boilerplate recommendations</li>
+                  <li><strong>Variables:</strong>Constraint framing, output schema &amp; edge cases</li>
+                  <li><strong>Scoring Rubric:</strong>Actionability, accuracy &amp; tone consistency</li>
+                  <li><strong>Outcome:</strong>Eliminated vague boilerplate recommendations</li>
                 </ul>
 
                 <div class="accordion sky-accordion mt-auto pt-2" id="accPromptAudit">
@@ -425,7 +426,7 @@
                     </h4>
                     <div id="collapsePromptAudit" class="accordion-collapse collapse" data-bs-parent="#accPromptAudit">
                       <div class="accordion-body">
-                        Adding explicit audience constraints, negative exclusions, and structured table schemas improved reproducibility across model families.
+                        I learned that telling the AI exactly who the audience is, what to avoid, and asking for a table format made the answers much more consistent across different models.
                       </div>
                     </div>
                   </div>
@@ -460,13 +461,13 @@
                 </div>
                 <h3 class="card-title work-card-title">Travel Dining Review Database System</h3>
                 <p class="card-text work-card-desc">
-                  Architected a 7-table normalized relational database (1NF-3NF) and responsive PHP/MySQL interface supporting full Create, Read, Update, and Delete workflows.
+                  Built a database system and a web interface for restaurant reviews. I designed 7 different tables to store the data, and users can easily add, view, edit, and delete their reviews.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Schema Design:</strong> Referential integrity, composite keys &amp; indexes</li>
-                  <li><strong>Full-Stack CRUD:</strong> Prepared SQL statements &amp; filterable views</li>
-                  <li><strong>Domain Model:</strong> Travelers, venues, cuisines, ratings &amp; tags</li>
+                  <li><strong>Database Design:</strong>Used primary and foreign keys to keep data accurate and connected</li>
+                  <li><strong>SQL &amp; Interface:</strong>Wrote SQL queries to let users filter and search for reviews easily</li>
+                  <li><strong>Data Content:</strong>Built tables to store travelers, restaurants, cuisines, ratings, and tags</li>
                 </ul>
 
                 <!-- 7-Table 3NF Relational Schema Mini-Grid -->
@@ -509,12 +510,12 @@
                   <div class="accordion-item">
                     <h4 class="accordion-header">
                       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDatabase" aria-expanded="false" aria-controls="collapseDatabase">
-                        Normalization &amp; Query Highlights
+                        Database Organization
                       </button>
                     </h4>
                     <div id="collapseDatabase" class="accordion-collapse collapse" data-bs-parent="#accDatabase">
                       <div class="accordion-body">
-                        Decomposed many-to-many dietary tags and multi-criteria ratings into associative junction tables to prevent update anomalies.
+                        To keep the data clean, I separated things like food tags and star ratings into their own small tables. This prevents errors when users update a review.
                       </div>
                     </div>
                   </div>
@@ -546,14 +547,13 @@
                 </div>
                 <h3 class="card-title work-card-title">Hybrid Library AI Triage &amp; Team Notion Study</h3>
                 <p class="card-text work-card-desc">
-                  Designed an 8-month AI virtual reference triage rollout with bilingual SOPs (INFS 620, <em>left</em>) alongside a two-cycle qualitative coding study on Notion decision fatigue (INFS 611, <em>right</em>).
+                  Planned an 8-month project to use AI for library help (INFS 620, <em>left</em>) and studied how having too many choices in Notion can make students tired (INFS 611, <em>right</em>).
                 </p>
 
-
                 <ul class="work-deliverable-list">
-                  <li><strong>AI Triage Plan:</strong> Projected 40% reduction in repetitive desk tickets</li>
-                  <li><strong>Governance:</strong> Escalation matrix &amp; bilingual patron privacy SOPs</li>
-                  <li><strong>Qualitative Research:</strong> Semi-structured interviews &amp; thematic coding</li>
+                  <li><strong>Project Goal:</strong> Planned an AI system to answer basic questions, aiming to reduce repetitive desk work by 40%</li>
+                  <li><strong>Safety Rules:</strong> Created step-by-step guidelines for handling difficult questions and protecting user privacy</li>
+                  <li><strong>User Research:</strong> Interviewed students and grouped their answers to find common patterns</li>
                 </ul>
 
                 <!-- Dual-Project Research Highlights Grid -->
@@ -586,12 +586,12 @@
                   <div class="accordion-item">
                     <h4 class="accordion-header">
                       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLibraryStudy" aria-expanded="false" aria-controls="collapseLibraryStudy">
-                        Organizational Implementation
+                        How the System Works
                       </button>
                     </h4>
                     <div id="collapseLibraryStudy" class="accordion-collapse collapse" data-bs-parent="#accLibraryStudy">
                       <div class="accordion-body">
-                        Balanced automated FAQ routing for circulation hours with warm librarian handoffs for complex archival and citation consultations.
+                        I made sure AI only answered simple questions like opening hours. If a student had a hard question about research or citations, they were passed to a real librarian.
                       </div>
                     </div>
                   </div>
@@ -614,14 +614,15 @@
                 </div>
                 <h3 class="card-title work-card-title">Winter Wonderland Themed Restaurant</h3>
                 <p class="card-text work-card-desc">
-                  Directed 4-course menu execution, P&amp;L recipe costing ($5.68 REVPASH), and farm-to-compost ingredient life-cycle tracking at PJ's Restaurant.
+                  Managed operations for a 4-course menu at PJ's Restaurant. I calculated the food costs to make sure each dish was profitable ($5.68 REVPASH) and tracked how we managed our ingredients.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Menu Execution:</strong> 4-course winter dining service &amp; plating standards</li>
-                  <li><strong>Financial Control:</strong> Recipe yield, P&amp;L costing &amp; $5.68 REVPASH</li>
-                  <li><strong>Sustainability:</strong> 37.74 km cold-chain tracking &amp; zero-waste compost</li>
+                  <li><strong>Menu Planning:</strong> Designed a 4-course winter menu and set clear standards for food plating</li>
+                  <li><strong>Cost Management:</strong> Calculated recipe costs to ensure profit, achieving a $5.68 REVPASH</li>
+                  <li><strong>Sustainability:</strong> Tracked food transport distance (37.74 km) and planned kitchen compost to reduce waste</li>
                 </ul>
+
                 <div class="accordion sky-accordion mt-auto pt-2" id="accHospitality">
                   <div class="accordion-item">
                     <h4 class="accordion-header">
@@ -695,25 +696,25 @@
                 </div>
                 <h3 class="card-title work-card-title">Ming Tien Coffee Language — Service Strategy</h3>
                 <p class="card-text work-card-desc">
-                  Developed a Modified Service Profit Chain model for a Chinese-Western fusion restaurant, aligning Vision, Mission &amp; Values with employee enablement and sustainability KPIs.
+                  For my service strategy course, I used the Modified Service Profit Chain (MSPC) model to evaluate a real local restaurant. I studied how their company values, staff training, and sustainability efforts connect to business success.
                 </p>
 
                 <ul class="work-deliverable-list">
-                  <li><strong>Strategic Alignment:</strong> Vision, Mission &amp; Values operational matrix</li>
-                  <li><strong>Internal Service Quality:</strong> Staff cross-training &amp; retention drivers</li>
-                  <li><strong>Triple Bottom Line:</strong> Economic, social &amp; eco-packaging benchmarks</li>
+                  <li><strong>Strategic Alignment:</strong>Analyzed the restaurant's vision and mission to see how they guide daily work</li>
+                  <li><strong>Staff Training:</strong>Looked at how cross-training helps employees feel more supported and stay longer</li>
+                  <li><strong>Sustainability (ESG):</strong>Checked their economic, social, and eco-packaging practices against industry benchmarks</li>
                 </ul>
 
                 <div class="accordion sky-accordion mt-auto pt-2" id="accMingTien">
                   <div class="accordion-item">
                     <h4 class="accordion-header">
                       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMingTien" aria-expanded="false" aria-controls="collapseMingTien">
-                        Strategic Recommendations &amp; Impact
+                        My Recommendations
                       </button>
                     </h4>
                     <div id="collapseMingTien" class="accordion-collapse collapse" data-bs-parent="#accMingTien">
                       <div class="accordion-body">
-                        Connected internal staff satisfaction directly to guest loyalty and repeat visits, paired with seasonal menu engineering to boost contribution margins.
+                        I found that happy staff lead to loyal customers. I suggested better staff training and updating the seasonal menu to help the restaurant make more profit while staying eco-friendly.
                       </div>
                     </div>
                   </div>
@@ -747,6 +748,7 @@
                   <th scope="col">Key Outcome / Metric</th>
                 </tr>
               </thead>
+
               <tbody>
                 <tr>
                   <td><strong>SeasonFlow</strong></td>
@@ -811,6 +813,7 @@
           <li><a href="contact.html">CONTACT</a></li>
         </ul>
       </nav>
+      
       <!-- Social Links: Instagram, Email, LinkedIn -->
       <div class="footer-socials">
         <a href="https://www.instagram.com/wendyord366/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
